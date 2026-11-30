@@ -71,9 +71,11 @@ cells = [
        "| **C1** | 1, 2, 4 runs per node | done |\n"
        "| **C2** | multi-GPU scaling of one run | not possible (single-device code) |\n"
        "| **D1/D2** | production-style run; time split, sizes | done |\n"
-       "| **E1–E3** | sources, conversion, pyC2Ray run | not done in this round (needs haloes) |\n"
+       "| **E1** | source model | not possible: no halo finder in DISCO-DJ at `a687972` |\n"
+       "| **E2** | conversion to pyC2Ray input | density grids done (A4); sources not possible (E1) |\n"
+       "| **E3** | pyC2Ray run on the D output | not possible: no sources (E1) |\n"
        "| **F1** | GPU-hours and storage | done (N-body part), next to pkdgrav3 |\n"
-       "| **F2** | combined N-body + pyC2Ray estimate | not done (needs E and #45) |\n\n"
+       "| **F2** | combined N-body + pyC2Ray estimate | not possible: no sources (E1); see #47 F2 |\n\n"
        "Scripts, job files and result files: `disco_dj/` (`benchmark_scripts/`, `benchmark_results/arrhenius/`). "
        "This notebook only reads the result files; rebuild it with `disco_dj/benchmark_scripts/make_notebooks.py`.\n\n"
        "Timings: *run* = execution only (best of the repeats after the first call); *compile* = first call − run; "
@@ -429,15 +431,18 @@ for r in dd:
           f"{io.get('grid_bytes', 0) / 1e9:10.1f} {io.get('snap_bytes', 0) / 1e9:10.1f} {peak(r):6.1f}"
           + ("  " + r.get("error", "")[:50] if r["status"] != "ok" else ""))'''),
 
-    md("# E. Post-processing for pyC2Ray\nNot done in this round: it needs haloes, which DISCO-DJ does not provide, "
-       "and is left for later.\n\n"
-       "## E1. Source model\n**Not done.** Options: an external halo finder on the HDF5 particle snapshots of D, or a "
-       "sub-grid source model on the density grids.\n\n"
-       "## E2. Conversion to pyC2Ray input\n**Density part done, sources not done.** The density grids are written "
-       "directly in pyC2Ray's format during the run (A4; cost in D2: < 0.1 s and 67 MB per output and format). "
-       "The source lists depend on E1.\n\n"
-       "## E3. pyC2Ray run on the D output\n**Not done:** depends on E1; to be compared with the same run on "
-       "pkdgrav3 input (#47 E) and linked to #45 D."),
+    md("# E. Post-processing for pyC2Ray\n"
+       "pyC2Ray needs two inputs per output: the density grid and a list of sources (haloes). DISCO-DJ provides "
+       "only the first.\n\n"
+       "## E1. Source model\n**Not possible with DISCO-DJ at `a687972`:** the code has no halo finder. Sources "
+       "would need either an external halo finder run on particle snapshots at every output (e.g. pkdgrav3's FoF, "
+       "#47; DISCO-DJ can write the particles as Gadget-format HDF5, N³ × 24 B per output, D2), or a sub-grid "
+       "source model on the density grids, which pyC2Ray does not have. Neither is part of DISCO-DJ, so this "
+       "is not benchmarked here; to revisit if a halo finder is added.\n\n"
+       "## E2. Conversion to pyC2Ray input\n**Density grids done; sources not possible (E1).** The density grids "
+       "are written directly in pyC2Ray's format during the run (A4; cost in D2: < 0.1 s and 67 MB per output and "
+       "format).\n\n"
+       "## E3. pyC2Ray run on the D output\n**Not possible:** pyC2Ray needs sources at every output (E1)."),
     md("# F. Resource estimates\n\n## F1. GPU-hours and storage per run and per ensemble (N-body part)\nFrom the D runs (best timing per configuration, compiled segments "
        "where available), packing 4 runs per node (C): GPU-hours per run = wall time; node-hours = GPU-hours / 4. "
        "Storage per run: 99 density grids (256³ float32, one format) plus particle snapshots (N³ × 24 B each) "
@@ -480,8 +485,12 @@ for (N, pm, w, aa, lpt), (tot, r) in sorted(best.items()):
        "beyond k ≈ 1–2 h/Mpc at these resolutions unless the PM grid is refined, A3), runs FoF at every step (the "
        "haloes DISCO-DJ does not provide, E), and scales to many nodes (#47 C), while DISCO-DJ is limited to one GPU "
        "(768³ in HBM, 896³ with unified memory, B4)."),
-    md("## F2. Combined N-body + pyC2Ray estimate\n**Not done:** needs E and the pyC2Ray numbers of #45; "
-       "summary to #43 once available."),
+    md("## F2. Combined N-body + pyC2Ray estimate\n**Not possible for DISCO-DJ on its own:** the pyC2Ray "
+       "part needs sources (E1). With haloes from an external finder, the pyC2Ray cost would be the one estimated "
+       "in #47 F2 for the same box, RT mesh and mass resolution (e.g. ≈ 100 GPU-h for 1024³-resolution haloes on "
+       "a 256³ RT mesh in 100 Mpc/h), since it depends on the sources and the mesh, not on the N-body code. That "
+       "is ≥ 20× the N-body cost of either code (F1), so the radiative transfer, not the N-body code, sets the "
+       "budget; the halo finding would come on top."),
 
     md("# Status and open items\n"
        "DISCO-DJ is new (no release yet; `main` at `a687972`), so these benchmarks stop at what the current code "
@@ -493,8 +502,8 @@ for (N, pm, w, aa, lpt), (tot, r) in sorted(best.items()):
        "| B5 Tree-PM | `run_nbody(method=\"treepm\")` not implemented | time and small-scale accuracy vs. PM |\n"
        "| B6 forward mode | `jax.jvp` unsupported (`custom_vjp`) | only if needed |\n"
        "| C multi-GPU | no distributed version | scaling of a single run |\n"
-       "| E halo/source model, pyC2Ray run | not started (needs haloes) | external halo finder or sub-grid sources |\n"
-       "| F2 with pyC2Ray | N-body part only (F1, incl. pkdgrav3 comparison) | combine with #45 |\n\n"
+       "| E halo/source model, pyC2Ray run | no halo finder in DISCO-DJ | external halo finder or sub-grid sources, then E1–E3 |\n"
+       "| F2 with pyC2Ray | N-body part only (F1); pyC2Ray part needs sources | as #47 F2 once sources exist |\n\n"
        "Upstream issues found: the 3D `collect_all` bug; `evaluate_cross_power_spectrum` returns r(k) as its second "
        "value although the docstring says P_x; `chunk_size` must divide N³; the developers have not yet been asked about "
        "multi-GPU plans."),
