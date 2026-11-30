@@ -76,6 +76,11 @@ namespace asora {
             safe_cuda(cudaMalloc(&n_dev, bytesize));
             safe_cuda(cudaMalloc(&x_dev, bytesize));
             safe_cuda(cudaMalloc(&phi_dev, bytesize));
+            // The raytracing kernel also reads column densities of cells it has
+            // not written yet for the current source (with zero weight, in
+            // cinterp_gpu). Uninitialized device memory can hold NaN/Inf, and
+            // NaN * 0 = NaN then spreads along the rays, so start from zero.
+            safe_cuda(cudaMemset(cdh_dev, 0, NUM_SRC_PAR * bytesize));
         } catch (const std::exception &) {
             return;
         }
