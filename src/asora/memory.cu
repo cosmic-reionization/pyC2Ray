@@ -4,8 +4,10 @@
 
 #include <cuda_runtime.h>
 
+#include <cstdlib>
 #include <iostream>
 #include <sstream>
+#include <string>
 
 namespace asora {
 
@@ -80,7 +82,12 @@ namespace asora {
             // not written yet for the current source (with zero weight, in
             // cinterp_gpu). Uninitialized device memory can hold NaN/Inf, and
             // NaN * 0 = NaN then spreads along the rays, so start from zero.
-            safe_cuda(cudaMemset(cdh_dev, 0, NUM_SRC_PAR * bytesize));
+            // TEST ONLY (branch test-asora-cdh-init, not for merging):
+            // ASORA_CDH_FILL=nan fills cdh_dev with NaN bytes instead of zero,
+            // to reproduce the effect of stale device memory on any GPU.
+            const char *fill = std::getenv("ASORA_CDH_FILL");
+            int fill_byte = (fill && std::string(fill) == "nan") ? 0xFF : 0;
+            safe_cuda(cudaMemset(cdh_dev, fill_byte, NUM_SRC_PAR * bytesize));
         } catch (const std::exception &) {
             return;
         }
