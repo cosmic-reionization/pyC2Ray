@@ -10,3 +10,4 @@ nbody/*/logs/*
 nbody/*/benchmark_results/**/*.lock
 nbody/*/benchmark_results/**/*.json.tmp
 e_profiles/
+.rocprofv3/
