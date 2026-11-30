@@ -35,8 +35,9 @@ results they print which script to run.
 - **C. Multi-GPU / multi-node scaling** (pyC2Ray's MPI mode: sources split over
   ranks, rates summed with MPI Reduce + Bcast)
   - C1 strong scaling, C2 weak scaling
-- **D. End-to-end timestep** — GPU raytracing vs. CPU chemistry (not yet implemented)
-- **E. Roofline characterization** — achieved vs. peak memory bandwidth (not yet implemented)
+- **D. End-to-end timestep** — GPU raytracing vs. CPU chemistry inside pyC2Ray's `evolve3D`
+- **E. Roofline characterization** — DRAM bandwidth and FP64 rate of the raytracing kernel vs. the GPU's
+  peaks, from profiler counters (`rocprofv3` on AMD)
 
 All tests use synthetic problems (uniform density, randomly placed sources), so
 no input data is needed.
@@ -68,6 +69,8 @@ sbatch benchmark_scripts/jobs/dardel_smoke_B.sh   # quick functional check (resu
 sbatch benchmark_scripts/jobs/dardel_B1.sh        # one test; extra arguments go to the script
 sbatch benchmark_scripts/jobs/dardel_C.sh         # C1 and C2 on 1, 2, 4, 8 GCDs of one node
 sbatch -N 4 benchmark_scripts/jobs/dardel_C_multinode.sh
+sbatch benchmark_scripts/jobs/dardel_D.sh         # end-to-end evolve3D timestep
+sbatch benchmark_scripts/jobs/dardel_E.sh         # roofline with rocprofv3 (raw output in e_profiles/, not tracked)
 sbatch validation/jobs/dardel_validation_notebook.sh
 ```
 
