@@ -1,0 +1,69 @@
+diff --git a/master.cxx b/master.cxx
+index 5b8482a7..09e9a25b 100644
+--- a/master.cxx
++++ b/master.cxx
+@@ -4417,7 +4417,9 @@ void MSR::Output(int iStep, double dTime, double dDelta, int bCheckpoint) {
+         // stats were written as zeros. It was only needed for the .fof array output.
+         // Reorder();
+         // OutArray(BuildNameWithI(iStep,".fof"),OUT_GROUP_ARRAY);
+-        WriteGroupStats(BuildNameWithI(iStep, ".fofstats"));
++        // Already written after the step (iFofInterval)? Then the group table may since
++        // have been overwritten by a Python analysis: do not write it again.
++        if (iLastFofStats != iStep) WriteGroupStats(BuildNameWithI(iStep, ".fofstats"));
+     }
+     if (parameters.get_bFindHopGroups()) {
+         ActiveRung(0, 1); /* Activate all particles */
+diff --git a/master.h b/master.h
+index d0a7cd1d..ecce3d19 100644
+--- a/master.h
++++ b/master.h
+@@ -252,6 +252,7 @@ class MSR {
+ 
+   protected:
+     std::list<msr_analysis_callback> analysis_callbacks;
++    int iLastFofStats = -1; // step whose .fofstats is already written (iFofInterval)
+ 
+   protected:
+     UNITS units;
+diff --git a/parameters.toml b/parameters.toml
+index 86a6371c..38d2c9cb 100644
+--- a/parameters.toml
++++ b/parameters.toml
+@@ -480,6 +480,19 @@ generator you could set this parameter with::
+   dTau = 0.2 / nGrid
+ '''
+ 
++["Analysis"."Group Finding"."Friends of Friends".iFofInterval]
++flag="ofof"
++default=0
++help="number of timesteps between .fofstats outputs (0: only with snapshots)"
++docs='''
++With :ref:`bFindGroups <bFindGroups>`, write the group statistics (".fofstats")
++every this many steps, not only when a snapshot is written. They are written
++straight after the step, before any Python analysis registered with
++``add_analysis`` runs: such analysis (grids, P(k)) reuses the ephemeral
++memory that holds the group table. 0 keeps the default: statistics only with
++snapshots.
++'''
++
+ ["Analysis"."Group Finding"."Grasshopper"]
+ docs='''
+ Density gradient base substructure finder.
+diff --git a/simulate.cxx b/simulate.cxx
+index 36ccb320..08c63cd8 100644
+--- a/simulate.cxx
++++ b/simulate.cxx
+@@ -425,6 +425,13 @@ void MSR::Simulate(double dTime, int iStartStep, bool bRestart) {
+         }
+         else {
+             TopStepKDK(iStep - 1, dTime, dDelta, dTheta, 0, 0, 1);
++            // Group statistics every iFofInterval steps. Write them before the Python
++            // analysis: it reuses the ephemeral memory that holds the group table.
++            const auto iFofInterval = parameters.get_iFofInterval();
++            if (parameters.get_bFindGroups() && iFofInterval > 0 && iStep % iFofInterval == 0) {
++                WriteGroupStats(BuildNameWithI(iStep, ".fofstats"));
++                iLastFofStats = iStep;
++            }
+             runAnalysis(iStep, dTime); // Run any registered Python analysis tasks
+         }
+         dTime += dDelta;

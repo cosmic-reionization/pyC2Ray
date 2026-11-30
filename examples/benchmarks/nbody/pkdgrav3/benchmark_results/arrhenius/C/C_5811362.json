@@ -1,0 +1,132 @@
+{
+ "test": "C",
+ "metadata": {
+  "system": "arrhenius",
+  "build": "cuda-sm90",
+  "hostname": "n36",
+  "date": "2026-11-26T21:33:05",
+  "slurm": {
+   "job_id": "5811362",
+   "cluster_name": "arrhenius",
+   "job_partition": "gpu",
+   "job_nodelist": "n[36-37,40,46-47,52,57,67-68,72,74,93,97,99,106,122,126,132,141,143,151,161,171,174-175,177-178,181,185-186,189-190,197,201,405,411,415,425-426,430,432,434-435,442,444,447,453,458,476,481,483,488,494,498,539,541,545,547,550-552,555-556,565]",
+   "job_num_nodes": "64",
+   "gpus_on_node": "4",
+   "cpus_per_task": "",
+   "ntasks": "",
+   "mem_per_node": "",
+   "mem_per_cpu": ""
+  },
+  "slurm_job_id": "5811362",
+  "gpu": [
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07",
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07",
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07",
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07"
+  ],
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "pkdgrav3": {
+   "path": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/pkdgrav3-develop",
+   "commit": "92993cf5",
+   "branch": "sgiri-develop",
+   "describe": "removed/timestep-critical-403-g92993cf5",
+   "dirty": true,
+   "exe": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/pkdgrav3-develop/build-gh200/pkdgrav3"
+  },
+  "conda": {
+   "prefix": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/home_offload/miniforge3-aarch64/envs/matched_ic",
+   "name": "matched_ic",
+   "explicit_sha256": "0425f3084edf98b3",
+   "mpich": "mpich-5.0.2-he42329d_1.conda",
+   "cuda": "cuda-version-12.9-h4f385c5_3.conda"
+  },
+  "benchmark_setup": {
+   "path": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/myPackages/pyC2Ray/examples/benchmarks/nbody/pkdgrav3",
+   "commit": "e07b6fb0",
+   "branch": "benchmark",
+   "describe": "cuda-native-baseline-7-ge07b6fb",
+   "dirty": true
+  }
+ },
+ "records": [
+  {
+   "label": "N4096_n64",
+   "exe": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/pkdgrav3-develop/build-gh200/pkdgrav3",
+   "build": "cuda-sm90",
+   "params": {
+    "dBoxSize": "100",
+    "nGrid": "4096",
+    "iLPT": "2",
+    "iSeed": "314159265",
+    "dRedFrom": "150",
+    "dRedTo": "22.7751",
+    "nSteps": "12",
+    "achTfFile": "\"euclid_z0_transfer_combined.dat\"",
+    "h": "0.67",
+    "dOmega0": "0.32",
+    "dLambda": "0.68",
+    "dSigma8": "0.83",
+    "dSpectral": "0.96",
+    "bComove": "True",
+    "bPeriodic": "True",
+    "bEwald": "True",
+    "bOverwrite": "True",
+    "iOutInterval": "0",
+    "iCheckInterval": "0",
+    "bFindGroups": "False",
+    "nGridPk": "0",
+    "achOutName": "\"bench\""
+   },
+   "launcher": "srun -N 64 -n 256 --ntasks-per-node=4 -c 72 --gpus-per-task=1 --cpu-bind=cores /nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/myPackages/pyC2Ray/examples/benchmarks/nbody/pkdgrav3/benchmark_scripts/sysmpi.sh",
+   "append": "",
+   "n_particles": 68719476736,
+   "returncode": 137,
+   "timed_out": false,
+   "wall_s": 12.682190548977815,
+   "steps_done": 0,
+   "z_reached": null,
+   "timing": {},
+   "step_total_s": [],
+   "log": {},
+   "gpu_mem": {
+    "peak_used_mib": {
+     "0": 603,
+     "1": 603,
+     "2": 603,
+     "3": 604
+    },
+    "mean_util_pct": {
+     "0": 0.04,
+     "1": 0.08,
+     "2": 0.04,
+     "3": 0.08
+    },
+    "gpus_per_process": {
+     "3682430": [
+      2
+     ],
+     "3682531": [
+      0
+     ],
+     "3682533": [
+      1
+     ],
+     "3682532": [
+      3
+     ]
+    }
+   },
+   "worker_threads_per_rank": [
+    71
+   ],
+   "max_rss_gb_per_rank": [
+    5.8359375,
+    5.765625
+   ],
+   "ic_noise_s": [],
+   "finished": false,
+   "run_dir": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/bench_runs/C/5811362/N4096_n64"
+  }
+ ]
+}

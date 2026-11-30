@@ -1,0 +1,375 @@
+{
+ "test": "C_lowz",
+ "metadata": {
+  "system": "arrhenius",
+  "build": "cuda-sm90",
+  "hostname": "n133",
+  "date": "2026-11-27T12:23:23",
+  "slurm": {
+   "job_id": "5836037",
+   "cluster_name": "arrhenius",
+   "job_partition": "gpu",
+   "job_nodelist": "n[133,153,155,202]",
+   "job_num_nodes": "4",
+   "gpus_on_node": "4",
+   "cpus_per_task": "",
+   "ntasks": "",
+   "mem_per_node": "",
+   "mem_per_cpu": ""
+  },
+  "slurm_job_id": "5836037",
+  "gpu": [
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07",
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07",
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07",
+   "NVIDIA GH200 120GB, 97871 MiB, 580.196.07"
+  ],
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "pkdgrav3": {
+   "path": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/pkdgrav3-develop",
+   "commit": "92993cf5",
+   "branch": "sgiri-develop",
+   "describe": "removed/timestep-critical-403-g92993cf5",
+   "dirty": false,
+   "exe": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/pkdgrav3-develop/build-gh200/pkdgrav3"
+  },
+  "conda": {
+   "prefix": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/home_offload/miniforge3-aarch64/envs/matched_ic",
+   "name": "matched_ic",
+   "explicit_sha256": "0425f3084edf98b3",
+   "mpich": "mpich-5.0.2-he42329d_1.conda",
+   "cuda": "cuda-version-12.9-h4f385c5_3.conda"
+  },
+  "benchmark_setup": {
+   "path": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/myPackages/pyC2Ray/examples/benchmarks/nbody/pkdgrav3",
+   "commit": "e07b6fb0",
+   "branch": "benchmark",
+   "describe": "cuda-native-baseline-7-ge07b6fb",
+   "dirty": true
+  }
+ },
+ "records": [
+  {
+   "label": "N1024_n4",
+   "exe": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/pkdgrav3-develop/build-gh200/pkdgrav3",
+   "build": "cuda-sm90",
+   "params": {
+    "dBoxSize": "100",
+    "iLPT": "2",
+    "iSeed": "314159265",
+    "dRedFrom": "150",
+    "dRedTo": "5.6308239948",
+    "nSteps": "6",
+    "achTfFile": "\"euclid_z0_transfer_combined.dat\"",
+    "h": "0.67",
+    "dOmega0": "0.32",
+    "dLambda": "0.68",
+    "dSigma8": "0.83",
+    "dSpectral": "0.96",
+    "bComove": "True",
+    "bPeriodic": "True",
+    "bEwald": "True",
+    "bOverwrite": "True",
+    "iOutInterval": "0",
+    "iCheckInterval": "0",
+    "bFindGroups": "False",
+    "nGridPk": "0",
+    "achInFile": "sorted(__import__('glob').glob('/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/bench_runs/C_lowz/5835268/N1024_snap/bench.00080*'))",
+    "achOutName": "\"bench\""
+   },
+   "launcher": "srun -N 4 -n 16 --ntasks-per-node=4 -c 72 --gpus-per-task=1 --cpu-bind=cores /nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/myPackages/pyC2Ray/examples/benchmarks/nbody/pkdgrav3/benchmark_scripts/sysmpi.sh",
+   "append": "",
+   "n_particles": 1073741824,
+   "returncode": 137,
+   "timed_out": false,
+   "hung_at_exit": true,
+   "wall_s": 374.1928401729965,
+   "steps_done": 7,
+   "z_reached": 5.6308239948,
+   "timing": {
+    "Gravity": [
+     10.737479,
+     5.096632,
+     5.110433,
+     5.155905,
+     5.19644,
+     5.152459,
+     5.237199
+    ],
+    "IO": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Tree": [
+     0.278198,
+     0.380259,
+     0.267742,
+     0.674555,
+     0.264928,
+     0.269703,
+     0.264675
+    ],
+    "DomainDecom": [
+     3.656934,
+     0.797946,
+     0.770105,
+     0.773753,
+     0.776497,
+     0.764853,
+     0.784623
+    ],
+    "KickOpen": [
+     0.0,
+     0.025329,
+     0.025159,
+     0.122862,
+     0.027441,
+     0.026217,
+     0.025109
+    ],
+    "KickClose": [
+     0.0,
+     0.026756,
+     0.025472,
+     0.025457,
+     0.033764,
+     0.024983,
+     0.026926
+    ],
+    "Density": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "EndTimeStep": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Gradient": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Flux": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "TimeStep": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Drift": [
+     0.0,
+     0.025434,
+     0.02565,
+     0.128111,
+     0.025662,
+     0.02568,
+     0.025646
+    ],
+    "FoF": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Feedback": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "StarForm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "BHs": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Stev": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Others": [
+     2.265111,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "step": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "step_total_s": [
+    16.937722,
+    6.3523559999999994,
+    6.224561,
+    6.880643,
+    6.324732,
+    6.263895000000001,
+    6.364178
+   ],
+   "log": {
+    "time": [
+     0.022171166731,
+     0.022445563358,
+     0.022719959985,
+     0.022994356613,
+     0.02326875324,
+     0.023543149867,
+     0.023817546494
+    ],
+    "z": [
+     5.9558994045,
+     5.8989725254,
+     5.8431918966,
+     5.7885209613,
+     5.7349247467,
+     5.6823697773,
+     5.6308239948
+    ]
+   },
+   "gpu_mem": {
+    "peak_used_mib": {
+     "0": 698,
+     "1": 697,
+     "2": 697,
+     "3": 697
+    },
+    "mean_util_pct": {
+     "0": 3.7657295850066936,
+     "1": 3.7309236947791167,
+     "2": 3.8005354752342706,
+     "3": 3.8995983935742973
+    },
+    "gpus_per_process": {
+     "3214113": [
+      0
+     ],
+     "3214110": [
+      1
+     ],
+     "3214111": [
+      2
+     ],
+     "3214112": [
+      3
+     ]
+    }
+   },
+   "tiles_total": 177250700.0,
+   "tiles_gpu": 177248900.0,
+   "gflops_gpu": [
+    19892.3,
+    21295.9,
+    21916.4,
+    21844.0,
+    21639.9,
+    21457.0,
+    21635.1,
+    21269.3
+   ],
+   "gflop_gpu": [
+    112000.0,
+    109000.0,
+    112000.0,
+    112000.0,
+    112000.0,
+    112000.0,
+    111000.0,
+    111000.0
+   ],
+   "gflop_cpu": [
+    1311.8,
+    1301.8,
+    1311.8,
+    1311.8,
+    1321.8,
+    1321.8,
+    1321.8,
+    1321.8
+   ],
+   "bytes_per_particle": {
+    "persistent": 64,
+    "ephemeral": 8,
+    "node": 160
+   },
+   "memory_models": [
+    "DOUBLE_POSITION",
+    "VELOCITY",
+    "ACCELERATION",
+    "POTENTIAL",
+    "NODE_MOMENT",
+    "NODE_ACCEL",
+    "NODE_BND"
+   ],
+   "worker_threads_per_rank": [
+    71
+   ],
+   "ic_noise_s": [],
+   "finished": false,
+   "run_dir": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/matched_ic_nbody/bench_runs/C_lowz/5836037/N1024_n4",
+   "ns_per_particle_step_mean": 5.962073337286711
+  }
+ ]
+}
