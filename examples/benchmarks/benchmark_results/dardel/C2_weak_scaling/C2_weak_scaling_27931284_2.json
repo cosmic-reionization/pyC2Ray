@@ -1,0 +1,135 @@
+{
+ "test": "C2_weak_scaling",
+ "meta": {
+  "system": "dardel",
+  "build": "hip",
+  "hostname": "nid002810",
+  "date": "2026-11-30T17:55:57",
+  "slurm": {
+   "job_id": "27931284",
+   "cluster": "dardel",
+   "partition": "gpu",
+   "nodelist": "nid002810",
+   "num_nodes": "1",
+   "gpus_on_node": "8"
+  },
+  "slurm_job_id": "27931284",
+  "gpu": "AMD Instinct MI250X",
+  "visible_devices": "0",
+  "backend": "hip",
+  "runtime_version": {
+   "runtime": 70051831,
+   "driver": 70051831
+  },
+  "rocm": "/opt/rocm-7.0.2",
+  "cuda": "",
+  "cpu": "AMD EPYC 7A53 64-Core Processor",
+  "cpu_arch": "x86_64",
+  "python": "3.11.7",
+  "numpy": "2.4.6",
+  "pyc2ray": {
+   "source": "/cfs/klemming/projects/supr/cosmic_reion_2026/myPackages/pyC2Ray_asora_fix",
+   "commit": "0194509",
+   "branch": "asora-cdh-init",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 100,
+  "cases": [
+   "15:10000"
+  ],
+  "batch_size": 8,
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0,
+  "nprocs": 2,
+  "mpi": "MPI VERSION    : CRAY MPICH version 9.1.0.794 (ANL base 4.3.0a1)"
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 20000,
+   "batch_size": 8,
+   "nprocs": 2,
+   "sources_per_rank_max": 10000,
+   "device_bytes_expected": 88000000,
+   "sources_per_rank": 10000,
+   "device_bytes_used": [
+    90177536,
+    90177536
+   ],
+   "t_rt_per_rank_s": [
+    [
+     0.5925726890563965,
+     0.5922404970042408,
+     0.5924218171276152,
+     0.5923923212103546,
+     0.5929042822681367
+    ],
+    [
+     0.5828805901110172,
+     0.5828209351748228,
+     0.5836141910403967,
+     0.5851089470088482,
+     0.5856368280947208
+    ]
+   ],
+   "t_comm_per_rank_s": [
+    [
+     0.00814636517316103,
+     0.007877435069531202,
+     0.007826025132089853,
+     0.007807699032127857,
+     0.007753394078463316
+    ],
+    [
+     0.017838224302977324,
+     0.01729684602469206,
+     0.01663336018100381,
+     0.015091423876583576,
+     0.015020596794784069
+    ]
+   ],
+   "t_step_per_rank_s": [
+    [
+     0.600720938295126,
+     0.6001222701743245,
+     0.6002506380900741,
+     0.6002026260830462,
+     0.6006603511050344
+    ],
+    [
+     0.6007218393497169,
+     0.6001218892633915,
+     0.6002505272626877,
+     0.600203116890043,
+     0.6006604209542274
+    ]
+   ],
+   "t_rt_max_median_s": 0.5924218171276152,
+   "t_rt_mean_median_s": 0.588018004084006,
+   "imbalance": 1.0074892486505909,
+   "t_comm_median_s": 0.01663336018100381,
+   "time_median_s": 0.6002506380900741,
+   "valid": true,
+   "check_per_rank": [
+    {
+     "nonfinite": 0,
+     "positive": 1000000,
+     "negative": 0,
+     "num_sources": 10000
+    },
+    {
+     "nonfinite": 0,
+     "positive": 1000000,
+     "negative": 0,
+     "num_sources": 10000
+    }
+   ],
+   "sources_per_s": 33319.414809183065
+  }
+ ]
+}
