@@ -19,7 +19,7 @@ definitions and comparisons between systems are in
 | [`pyc2ray_gpu_validation_dardel.ipynb`](pyc2ray_gpu_validation_dardel.ipynb) | **A** on Dardel-GPU: correctness gate, I-front, shadow and multi-source tests with GPU raytracing |
 | [`pyc2ray_benchmarks_dardel.ipynb`](pyc2ray_benchmarks_dardel.ipynb) | **B–E** on Dardel-GPU: plots and tables |
 | [`pyc2ray_gpu_validation_arrhenius.ipynb`](pyc2ray_gpu_validation_arrhenius.ipynb) | **A** on Arrhenius: correctness gate, native CUDA build on a GH200 |
-| [`pyc2ray_benchmarks_arrhenius.ipynb`](pyc2ray_benchmarks_arrhenius.ipynb) | **B, C** on Arrhenius (native CUDA): plots and tables; D and E to do |
+| [`pyc2ray_benchmarks_arrhenius.ipynb`](pyc2ray_benchmarks_arrhenius.ipynb) | **B–E** on Arrhenius (native CUDA): plots and tables |
 
 The notebooks are stored with their outputs, so the figures show on GitHub.
 The benchmark notebooks only read `benchmark_results/`; for a test without
@@ -37,7 +37,7 @@ results they print which script to run.
   - C1 strong scaling, C2 weak scaling
 - **D. End-to-end timestep** — GPU raytracing vs. CPU chemistry inside pyC2Ray's `evolve3D`
 - **E. Roofline characterization** — DRAM bandwidth and FP64 rate of the raytracing kernel vs. the GPU's
-  peaks, from profiler counters (`rocprofv3` on AMD)
+  peaks, from profiler counters (`rocprofv3` on AMD, Nsight Compute on NVIDIA)
 
 All tests use synthetic problems (uniform density, randomly placed sources), so
 no input data is needed.
@@ -83,6 +83,8 @@ sbatch benchmark_scripts/jobs/arrhenius_smoke_B.sh   # and arrhenius_smoke_C.sh
 sbatch benchmark_scripts/jobs/arrhenius_B1.sh        # B1-B5, one GH200 GPU each
 sbatch benchmark_scripts/jobs/arrhenius_C.sh         # C1 and C2 on 1, 2, 4 GPUs of one node
 sbatch -N 2 benchmark_scripts/jobs/arrhenius_C_multinode.sh   # P = 8; -N 4 for P = 16
+sbatch benchmark_scripts/jobs/arrhenius_D.sh         # end-to-end evolve3D timestep (three sets, one per GPU)
+sbatch benchmark_scripts/jobs/arrhenius_E.sh         # roofline with Nsight Compute (raw output in e_profiles/, not tracked)
 sbatch benchmark_scripts/jobs/arrhenius_notebook.sh  # execute pyc2ray_benchmarks_arrhenius.ipynb in place
 sbatch validation/jobs/arrhenius_validation_notebook.sh
 ```

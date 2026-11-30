@@ -1,0 +1,430 @@
+{
+ "test": "D_timestep",
+ "meta": {
+  "system": "arrhenius",
+  "build": "cuda",
+  "hostname": "n476",
+  "date": "2026-11-30T17:37:53",
+  "slurm": {
+   "job_id": "5947632",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n476",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "5947632",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/myPackages/pyC2Ray",
+   "commit": "7459205",
+   "branch": "benchmark",
+   "dirty": true
+  }
+ },
+ "params": {
+  "mesh_sizes": [
+   100,
+   256
+  ],
+  "cases": [
+   "15:100",
+   "15:10000",
+   "30:10000",
+   "15:100000"
+  ],
+  "batch_sizes": [
+   8
+  ],
+  "steps": 3,
+  "zred": 9.0,
+  "box_cMpc": 100.0,
+  "dt_Myr": 10.0,
+  "ndens": 0.00019,
+  "temp": 10000.0,
+  "xh0": 0.0002,
+  "num_tau": 10000
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "num_sources": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "steps": [
+    {
+     "t_step_s": 0.07192729006055743,
+     "t_raytracing_s": 0.023584406008012593,
+     "t_chemistry_s": 0.04013292700983584,
+     "t_other_s": 0.008209957042708993,
+     "iterations": 1,
+     "mean_xHII": 0.00020011963059672033,
+     "valid": true
+    },
+    {
+     "t_step_s": 0.05826145503669977,
+     "t_raytracing_s": 0.013233816949650645,
+     "t_chemistry_s": 0.039369367994368076,
+     "t_other_s": 0.00565827009268105,
+     "iterations": 1,
+     "mean_xHII": 0.0002002392566496107,
+     "valid": true
+    },
+    {
+     "t_step_s": 0.050063016009517014,
+     "t_raytracing_s": 0.006310694967396557,
+     "t_chemistry_s": 0.03849509300198406,
+     "t_other_s": 0.005257228040136397,
+     "iterations": 1,
+     "mean_xHII": 0.0002003588692576772,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 0.06008392036892474,
+   "time_per_iteration_s": 0.06008392036892474,
+   "raytracing_per_iteration_s": 0.014376305975019932,
+   "chemistry_per_iteration_s": 0.03933246266872933,
+   "iterations_per_step": 1.0,
+   "raytracing_fraction": 0.23927043852576776,
+   "chemistry_fraction": 0.6546254376748689,
+   "other_fraction": 0.10610412379936336
+  },
+  {
+   "mesh_size": 100,
+   "num_sources": 10000,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "steps": [
+    {
+     "t_step_s": 1.3347231480292976,
+     "t_raytracing_s": 1.2153891361085698,
+     "t_chemistry_s": 0.1100275800563395,
+     "t_other_s": 0.009306431864388287,
+     "iterations": 2,
+     "mean_xHII": 0.00021225947536941423,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.322885665926151,
+     "t_raytracing_s": 1.2085343939252198,
+     "t_chemistry_s": 0.10708246496506035,
+     "t_other_s": 0.00726880703587085,
+     "iterations": 2,
+     "mean_xHII": 0.0002245183754072814,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.2924398629693314,
+     "t_raytracing_s": 1.201441196957603,
+     "t_chemistry_s": 0.0814592809183523,
+     "t_other_s": 0.00953938509337604,
+     "iterations": 2,
+     "mean_xHII": 0.00023677560706670807,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 1.31668289230826,
+   "time_per_iteration_s": 0.65834144615413,
+   "raytracing_per_iteration_s": 0.6042274544985654,
+   "chemistry_per_iteration_s": 0.049761554323292025,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.9178025446040421,
+   "chemistry_fraction": 0.0755862396541899,
+   "other_fraction": 0.006611215741768053
+  },
+  {
+   "mesh_size": 100,
+   "num_sources": 10000,
+   "radius": "30",
+   "R_max": 30.0,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "steps": [
+    {
+     "t_step_s": 8.209780763019808,
+     "t_raytracing_s": 8.085019993013702,
+     "t_chemistry_s": 0.11657010798808187,
+     "t_other_s": 0.008190662018023431,
+     "iterations": 2,
+     "mean_xHII": 0.00021225947536941456,
+     "valid": true
+    },
+    {
+     "t_step_s": 8.167127764085308,
+     "t_raytracing_s": 8.080305723007768,
+     "t_chemistry_s": 0.08024489099625498,
+     "t_other_s": 0.006577150081284344,
+     "iterations": 2,
+     "mean_xHII": 0.00022451837540728213,
+     "valid": true
+    },
+    {
+     "t_step_s": 8.18785933998879,
+     "t_raytracing_s": 8.071945497998968,
+     "t_chemistry_s": 0.10744645504746586,
+     "t_other_s": 0.008467386942356825,
+     "iterations": 2,
+     "mean_xHII": 0.00023677560706670913,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 8.188255955697969,
+   "time_per_iteration_s": 4.094127977848984,
+   "raytracing_per_iteration_s": 4.03954520233674,
+   "chemistry_per_iteration_s": 0.05071024233863378,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.986668033874964,
+   "chemistry_fraction": 0.01238609115616275,
+   "other_fraction": 0.0009458749688731905
+  },
+  {
+   "mesh_size": 100,
+   "num_sources": 100000,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "steps": [
+    {
+     "t_step_s": 12.115382164018229,
+     "t_raytracing_s": 12.01664718799293,
+     "t_chemistry_s": 0.08878427802119404,
+     "t_other_s": 0.009950698004104197,
+     "iterations": 2,
+     "mean_xHII": 0.00032149455243579613,
+     "valid": true
+    },
+    {
+     "t_step_s": 12.158115059952252,
+     "t_raytracing_s": 12.02043172204867,
+     "t_chemistry_s": 0.12956995202694088,
+     "t_other_s": 0.008113385876640677,
+     "iterations": 2,
+     "mean_xHII": 0.0004429830137391123,
+     "valid": true
+    },
+    {
+     "t_step_s": 12.137622163980268,
+     "t_raytracing_s": 12.009499393985607,
+     "t_chemistry_s": 0.11842822004109621,
+     "t_other_s": 0.009694549953565001,
+     "iterations": 2,
+     "mean_xHII": 0.0005644541472091048,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 12.137039795983583,
+   "time_per_iteration_s": 6.068519897991791,
+   "raytracing_per_iteration_s": 6.007763050671201,
+   "chemistry_per_iteration_s": 0.05613040834820519,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.9899881934405956,
+   "chemistry_fraction": 0.009249439614885335,
+   "other_fraction": 0.0007623669445190369
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "steps": [
+    {
+     "t_step_s": 1.7826699989382178,
+     "t_raytracing_s": 0.02719708892982453,
+     "t_chemistry_s": 1.4567685939837247,
+     "t_other_s": 0.2987043160246685,
+     "iterations": 2,
+     "mean_xHII": 0.00020011961981441273,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.703762800898403,
+     "t_raytracing_s": 0.026882442994974554,
+     "t_chemistry_s": 1.4063400719314814,
+     "t_other_s": 0.270540285971947,
+     "iterations": 2,
+     "mean_xHII": 0.00020023907212027634,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.7021059290273115,
+     "t_raytracing_s": 0.027769806911237538,
+     "t_chemistry_s": 1.4060737140243873,
+     "t_other_s": 0.26826240809168667,
+     "iterations": 2,
+     "mean_xHII": 0.00020035820149014776,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 1.7295129096213107,
+   "time_per_iteration_s": 0.8647564548106553,
+   "raytracing_per_iteration_s": 0.01364155647267277,
+   "chemistry_per_iteration_s": 0.7115303966565989,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.015775027057369218,
+   "chemistry_fraction": 0.8228101596678958,
+   "other_fraction": 0.16141481327473495
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 10000,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "steps": [
+    {
+     "t_step_s": 3.05539744195994,
+     "t_raytracing_s": 1.3096094169886783,
+     "t_chemistry_s": 1.4766378379426897,
+     "t_other_s": 0.26915018702857196,
+     "iterations": 2,
+     "mean_xHII": 0.00021224104353433765,
+     "valid": true
+    },
+    {
+     "t_step_s": 3.065415563993156,
+     "t_raytracing_s": 1.3086240730481222,
+     "t_chemistry_s": 1.4875266189919785,
+     "t_other_s": 0.26926487195305526,
+     "iterations": 2,
+     "mean_xHII": 0.00022446183604785412,
+     "valid": true
+    },
+    {
+     "t_step_s": 3.116945071029477,
+     "t_raytracing_s": 1.3127813751343638,
+     "t_chemistry_s": 1.5359691580524668,
+     "t_other_s": 0.26819453784264624,
+     "iterations": 2,
+     "mean_xHII": 0.00023664370769808699,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 3.079252692327524,
+   "time_per_iteration_s": 1.539626346163762,
+   "raytracing_per_iteration_s": 0.655169144195194,
+   "chemistry_per_iteration_s": 0.7500222691645225,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.42553775844876784,
+   "chemistry_fraction": 0.4871456448074749,
+   "other_fraction": 0.08731659674375722
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 10000,
+   "radius": "30",
+   "R_max": 30.0,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "steps": [
+    {
+     "t_step_s": 10.436925426009111,
+     "t_raytracing_s": 8.698161566979252,
+     "t_chemistry_s": 1.4658306390047073,
+     "t_other_s": 0.27293322002515197,
+     "iterations": 2,
+     "mean_xHII": 0.0002122410435356067,
+     "valid": true
+    },
+    {
+     "t_step_s": 10.540056805941276,
+     "t_raytracing_s": 8.762501494958997,
+     "t_chemistry_s": 1.4959587670164183,
+     "t_other_s": 0.2815965439658612,
+     "iterations": 2,
+     "mean_xHII": 0.0002244618360504125,
+     "valid": true
+    },
+    {
+     "t_step_s": 10.455985408043489,
+     "t_raytracing_s": 8.702277985867113,
+     "t_chemistry_s": 1.473394319997169,
+     "t_other_s": 0.2803131021792069,
+     "iterations": 2,
+     "mean_xHII": 0.0002366437077019555,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 10.47765587999796,
+   "time_per_iteration_s": 5.23882793999898,
+   "raytracing_per_iteration_s": 4.360490174634227,
+   "chemistry_per_iteration_s": 0.7391972876697158,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.8323407877822145,
+   "chemistry_fraction": 0.14109974523611857,
+   "other_fraction": 0.026559466981666856
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 100000,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "steps": [
+    {
+     "t_step_s": 22.112501361989416,
+     "t_raytracing_s": 19.44865444395691,
+     "t_chemistry_s": 2.312725421972573,
+     "t_other_s": 0.3511214960599318,
+     "iterations": 3,
+     "mean_xHII": 0.0003213994249608921,
+     "valid": true
+    },
+    {
+     "t_step_s": 22.047659319941886,
+     "t_raytracing_s": 19.45103473297786,
+     "t_chemistry_s": 2.2399434839608148,
+     "t_other_s": 0.3566811030032113,
+     "iterations": 3,
+     "mean_xHII": 0.00044261062168352136,
+     "valid": true
+    },
+    {
+     "t_step_s": 22.083060703938827,
+     "t_raytracing_s": 19.461048361146823,
+     "t_chemistry_s": 2.25623401615303,
+     "t_other_s": 0.36577832663897425,
+     "iterations": 3,
+     "mean_xHII": 0.000563450985790095,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 22.08107379529004,
+   "time_per_iteration_s": 7.360357931763348,
+   "raytracing_per_iteration_s": 6.484526393120177,
+   "chemistry_per_iteration_s": 0.7565447691207131,
+   "iterations_per_step": 3.0,
+   "raytracing_fraction": 0.8810069365154712,
+   "chemistry_fraction": 0.10278641013582676,
+   "other_fraction": 0.01620665334870196
+  }
+ ]
+}

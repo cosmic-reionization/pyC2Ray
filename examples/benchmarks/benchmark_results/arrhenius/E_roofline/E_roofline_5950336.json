@@ -1,0 +1,240 @@
+{
+ "test": "E_roofline",
+ "meta": {
+  "system": "arrhenius",
+  "build": "cuda",
+  "hostname": "n514",
+  "date": "2026-11-30T18:10:03",
+  "slurm": {
+   "job_id": "5950336",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n514",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "5950336",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0,1,2,3",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/myPackages/pyC2Ray",
+   "commit": "3f05362",
+   "branch": "benchmark",
+   "dirty": true
+  }
+ },
+ "params": {
+  "profiles": "e_profiles/arrhenius/5950336",
+  "peaks": {
+   "bandwidth_Bps": 4000000000000.0,
+   "fp64_flops": 34000000000000.0,
+   "source": "NVIDIA GH200 (H100, 96 GB HBM3) data sheet, FP64 vector"
+  },
+  "kernel": "evolve0D_gpu"
+ },
+ "records": [
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 1,
+   "kernel_dispatches": 2001,
+   "kernel_time_s": 1.008879968,
+   "dram_fetch_bytes": 1949646848.0,
+   "dram_write_bytes": 19529728.0,
+   "f64_instructions": {
+    "dadd": 1253186201.0,
+    "dmul": 2131611849.0,
+    "dfma": 5237161624.0
+   },
+   "fp64_flops": 13859121298.0,
+   "arithmetic_intensity": 7.038028720691019,
+   "achieved_bandwidth_Bps": 1951844261.4176278,
+   "achieved_fp64_flops": 13737135970.173212,
+   "grid_size": 1.0,
+   "warps_active_pct": 12.499868,
+   "valid": true,
+   "bandwidth_fraction": 0.00048796106535440697,
+   "fp64_fraction": 0.0004040334108874474
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 8,
+   "kernel_dispatches": 251,
+   "kernel_time_s": 0.12885750399999998,
+   "dram_fetch_bytes": 1870031360.0,
+   "dram_write_bytes": 3611392.0,
+   "f64_instructions": {
+    "dadd": 1253186201.0,
+    "dmul": 2131611849.0,
+    "dfma": 5237161624.0
+   },
+   "fp64_flops": 13859121298.0,
+   "arithmetic_intensity": 7.396885710045967,
+   "achieved_bandwidth_Bps": 14540424064.088655,
+   "achieved_fp64_flops": 107553854977.66588,
+   "grid_size": 8.0,
+   "warps_active_pct": 12.499871,
+   "valid": true,
+   "bandwidth_fraction": 0.003635106016022164,
+   "fp64_fraction": 0.003163348675813702
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 64,
+   "kernel_dispatches": 33,
+   "kernel_time_s": 0.018018624,
+   "dram_fetch_bytes": 3844440576.0,
+   "dram_write_bytes": 1108554240.0,
+   "f64_instructions": {
+    "dadd": 1253186201.0,
+    "dmul": 2131611849.0,
+    "dfma": 5237161624.0
+   },
+   "fp64_flops": 13859121298.0,
+   "arithmetic_intensity": 2.798129578740912,
+   "achieved_bandwidth_Bps": 274881967457.6705,
+   "achieved_fp64_flops": 769155363805.8044,
+   "grid_size": 64.0,
+   "warps_active_pct": 12.49988,
+   "valid": true,
+   "bandwidth_fraction": 0.06872049186441762,
+   "fp64_fraction": 0.022622216582523662
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 256,
+   "kernel_dispatches": 9,
+   "kernel_time_s": 0.009097472,
+   "dram_fetch_bytes": 10383539000.0,
+   "dram_write_bytes": 2870848512.0,
+   "f64_instructions": {
+    "dadd": 1253186201.0,
+    "dmul": 2131611849.0,
+    "dfma": 5237161624.0
+   },
+   "fp64_flops": 13859121298.0,
+   "arithmetic_intensity": 1.0456251777347312,
+   "achieved_bandwidth_Bps": 1456930838808.847,
+   "achieved_fp64_flops": 1523403567276.7114,
+   "grid_size": 256.0,
+   "warps_active_pct": 24.204106,
+   "valid": true,
+   "bandwidth_fraction": 0.3642327097022117,
+   "fp64_fraction": 0.044805987272844454
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 1,
+   "kernel_dispatches": 2001,
+   "kernel_time_s": 6.638374944,
+   "dram_fetch_bytes": 13036883456.0,
+   "dram_write_bytes": 120086784.0,
+   "f64_instructions": {
+    "dadd": 9899582201.0,
+    "dmul": 16619415849.0,
+    "dfma": 40832773624.0
+   },
+   "fp64_flops": 108184545298.0,
+   "arithmetic_intensity": 8.222603177219012,
+   "achieved_bandwidth_Bps": 1981956480.4623969,
+   "achieved_fp64_flops": 16296841653.359917,
+   "grid_size": 1.0,
+   "warps_active_pct": 12.49998,
+   "valid": true,
+   "bandwidth_fraction": 0.0004954891201155992,
+   "fp64_fraction": 0.0004793188721576446
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 8,
+   "kernel_dispatches": 251,
+   "kernel_time_s": 0.869427584,
+   "dram_fetch_bytes": 16622252800.0,
+   "dram_write_bytes": 4001818368.0,
+   "f64_instructions": {
+    "dadd": 9899582201.0,
+    "dmul": 16619415849.0,
+    "dfma": 40832773624.0
+   },
+   "fp64_flops": 108184545298.0,
+   "arithmetic_intensity": 5.245547516625017,
+   "achieved_bandwidth_Bps": 23721436434.20451,
+   "achieved_fp64_flops": 124431921978.21964,
+   "grid_size": 8.0,
+   "warps_active_pct": 12.499981,
+   "valid": true,
+   "bandwidth_fraction": 0.005930359108551128,
+   "fp64_fraction": 0.003659762411124107
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 64,
+   "kernel_dispatches": 33,
+   "kernel_time_s": 0.15100307200000002,
+   "dram_fetch_bytes": 82474560000.0,
+   "dram_write_bytes": 18324817152.0,
+   "f64_instructions": {
+    "dadd": 9899582201.0,
+    "dmul": 16619415849.0,
+    "dfma": 40832773624.0
+   },
+   "fp64_flops": 108184545298.0,
+   "arithmetic_intensity": 1.0732660097181312,
+   "achieved_bandwidth_Bps": 667531963535.1523,
+   "achieved_fp64_flops": 716439366862.682,
+   "grid_size": 64.0,
+   "warps_active_pct": 12.499986,
+   "valid": true,
+   "bandwidth_fraction": 0.16688299088378808,
+   "fp64_fraction": 0.02107174608419653
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 256,
+   "kernel_dispatches": 9,
+   "kernel_time_s": 0.07351696,
+   "dram_fetch_bytes": 91076321000.0,
+   "dram_write_bytes": 24354166000.0,
+   "f64_instructions": {
+    "dadd": 9899582201.0,
+    "dmul": 16619415849.0,
+    "dfma": 40832773624.0
+   },
+   "fp64_flops": 108184545298.0,
+   "arithmetic_intensity": 0.9372267943216769,
+   "achieved_bandwidth_Bps": 1570120513688.2698,
+   "achieved_fp64_flops": 1471559015742.7617,
+   "grid_size": 256.0,
+   "warps_active_pct": 24.229756,
+   "valid": true,
+   "bandwidth_fraction": 0.39253012842206747,
+   "fp64_fraction": 0.043281147521845934
+  }
+ ]
+}
