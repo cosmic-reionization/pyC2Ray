@@ -497,10 +497,10 @@ module raytracing
                 ! instead of tables. For testing purposes, this possibility is left
                 ! as a compilation option (compile with -DGREY_NOTABLES)
 #ifdef GREY_NOTABLES
-                call photoion_rates_test(normflux(NumSrc),coldensh_in,coldensh_out(pos(1),pos(2),pos(3)), &
+                call photoion_rates_test(normflux(ns),coldensh_in,coldensh_out(pos(1),pos(2),pos(3)), &
                     vol_ph,nHI_p,sig,phi_ion_p,phi_ion_out)
 #else
-                call photoion_rates(normflux(NumSrc),coldensh_in,coldensh_out(pos(1),pos(2),pos(3)), &
+                call photoion_rates(normflux(ns),coldensh_in,coldensh_out(pos(1),pos(2),pos(3)), &
                     vol_ph,sig,phi_ion_p,phi_ion_out, phi_heat_p, &
                     photo_thin_table,photo_thick_table, &
                     heat_thin_table,heat_thick_table, &
