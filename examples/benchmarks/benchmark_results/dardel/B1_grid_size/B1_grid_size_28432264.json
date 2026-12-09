@@ -1,0 +1,334 @@
+{
+ "test": "B1_grid_size",
+ "meta": {
+  "system": "dardel",
+  "build": "hip",
+  "hostname": "nid002827",
+  "date": "2026-12-09T12:09:06",
+  "slurm": {
+   "job_id": "28432264",
+   "cluster": "dardel",
+   "partition": "gpu",
+   "nodelist": "nid002827",
+   "num_nodes": "1",
+   "gpus_on_node": "8"
+  },
+  "slurm_job_id": "28432264",
+  "gpu": "AMD Instinct MI250X",
+  "visible_devices": "0,1,2,3,4,5,6,7",
+  "backend": "hip",
+  "runtime_version": {
+   "runtime": 70051831,
+   "driver": 70051831
+  },
+  "rocm": "/opt/rocm-7.0.2",
+  "cuda": "",
+  "cpu": "AMD EPYC 7A53 64-Core Processor",
+  "cpu_arch": "x86_64",
+  "python": "3.11.7",
+  "numpy": "2.4.6",
+  "pyc2ray": {
+   "source": "/cfs/klemming/projects/supr/cosmic_reion_2026/dardel_data/myPackages/pyC2Ray",
+   "commit": "b3f28de",
+   "branch": "main",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_sizes": [
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "num_sources": 100,
+  "batch_size": 8,
+  "radii": [
+   "15",
+   "30",
+   "box"
+  ],
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0
+ },
+ "records": [
+  {
+   "mesh_size": 64,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 23068672,
+   "device_bytes_used": 23068672,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68446846976,
+   "times_s": [
+    0.007870355038903654,
+    0.00775462097954005,
+    0.0077238420490175486,
+    0.007699865964241326,
+    0.007681892020627856
+   ],
+   "time_median_s": 0.0077238420490175486,
+   "valid": true,
+   "time_per_source_s": 7.723842049017548e-05
+  },
+  {
+   "mesh_size": 128,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 184549376,
+   "device_bytes_used": 184549376,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.0096032660221681,
+    0.00957430002745241,
+    0.009610258974134922,
+    0.00960913801100105,
+    0.00962237291969359
+   ],
+   "time_median_s": 0.00960913801100105,
+   "valid": true,
+   "time_per_source_s": 9.609138011001051e-05
+  },
+  {
+   "mesh_size": 256,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "device_bytes_used": 1476395008,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.024534243973903358,
+    0.02448758401442319,
+    0.024455833015963435,
+    0.024420664994977415,
+    0.024399315007030964
+   ],
+   "time_median_s": 0.024455833015963435,
+   "valid": true,
+   "time_per_source_s": 0.00024455833015963436
+  },
+  {
+   "mesh_size": 512,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 11811160064,
+   "device_bytes_used": 11811160064,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.13833573402371258,
+    0.13839782297145575,
+    0.13836492993868887,
+    0.1383772330591455,
+    0.1383413530420512
+   ],
+   "time_median_s": 0.13836492993868887,
+   "valid": true,
+   "time_per_source_s": 0.0013836492993868888
+  },
+  {
+   "mesh_size": 1024,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 94489280512,
+   "skipped": "needs 94.5 GB > 95% of 68.7 GB"
+  },
+  {
+   "mesh_size": 64,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 23068672,
+   "device_bytes_used": 23068672,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.043742900947108865,
+    0.043762156972661614,
+    0.04396002902649343,
+    0.04391939903143793,
+    0.043854545103386045
+   ],
+   "time_median_s": 0.043854545103386045,
+   "valid": true,
+   "time_per_source_s": 0.00043854545103386047
+  },
+  {
+   "mesh_size": 128,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 184549376,
+   "device_bytes_used": 184549376,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.050010113045573235,
+    0.04998447501566261,
+    0.050123141962103546,
+    0.05020060099195689,
+    0.05000388191547245
+   ],
+   "time_median_s": 0.050010113045573235,
+   "valid": true,
+   "time_per_source_s": 0.0005001011304557323
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "device_bytes_used": 1476395008,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.09170491597615182,
+    0.09156288101803511,
+    0.09117058396805078,
+    0.09157125803176314,
+    0.0915921579580754
+   ],
+   "time_median_s": 0.09157125803176314,
+   "valid": true,
+   "time_per_source_s": 0.0009157125803176314
+  },
+  {
+   "mesh_size": 512,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 11811160064,
+   "device_bytes_used": 11811160064,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.24752615205943584,
+    0.24819091404788196,
+    0.24846622499171644,
+    0.2487723350059241,
+    0.2483919820515439
+   ],
+   "time_median_s": 0.2483919820515439,
+   "valid": true,
+   "time_per_source_s": 0.002483919820515439
+  },
+  {
+   "mesh_size": 1024,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 94489280512,
+   "skipped": "needs 94.5 GB > 95% of 68.7 GB"
+  },
+  {
+   "mesh_size": 64,
+   "radius": "box",
+   "R_max": 55.42562584220407,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 23068672,
+   "device_bytes_used": 23068672,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    0.13325446599628776,
+    0.1329320149961859,
+    0.13296218297909945,
+    0.1329205030342564,
+    0.1328951339237392
+   ],
+   "time_median_s": 0.1329320149961859,
+   "valid": true,
+   "time_per_source_s": 0.001329320149961859
+  },
+  {
+   "mesh_size": 128,
+   "radius": "box",
+   "R_max": 110.85125168440814,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 184549376,
+   "device_bytes_used": 184549376,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    1.0196761849801987,
+    1.0198383170645684,
+    1.0202654920285568,
+    1.0207393550081179,
+    1.0210194459650666
+   ],
+   "time_median_s": 1.0202654920285568,
+   "valid": true,
+   "time_per_source_s": 0.010202654920285568
+  },
+  {
+   "mesh_size": 256,
+   "radius": "box",
+   "R_max": 221.70250336881628,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "device_bytes_used": 1478492160,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68444749824,
+   "times_s": [
+    11.173681286978535,
+    11.139160268008709,
+    11.166190905030817,
+    11.153324207058176,
+    11.148260983987711
+   ],
+   "time_median_s": 11.153324207058176,
+   "valid": true,
+   "time_per_source_s": 0.11153324207058177
+  },
+  {
+   "mesh_size": 512,
+   "radius": "box",
+   "R_max": 443.40500673763256,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 11811160064,
+   "device_bytes_used": 11811160064,
+   "device_bytes_total": 68702699520,
+   "device_bytes_free_before": 68442652672,
+   "times_s": [
+    105.08796682197135,
+    106.43985727801919
+   ],
+   "time_median_s": 105.76391204999527,
+   "valid": true,
+   "time_per_source_s": 1.0576391204999527
+  },
+  {
+   "mesh_size": 1024,
+   "radius": "box",
+   "R_max": 886.8100134752651,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 94489280512,
+   "skipped": "needs 94.5 GB > 95% of 68.7 GB"
+  }
+ ]
+}

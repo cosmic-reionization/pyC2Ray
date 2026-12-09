@@ -1,0 +1,232 @@
+{
+ "test": "E_roofline",
+ "meta": {
+  "system": "dardel",
+  "build": "hip",
+  "hostname": "nid002811",
+  "date": "2026-12-09T12:34:28",
+  "slurm": {
+   "job_id": "28432271",
+   "cluster": "dardel",
+   "partition": "gpu",
+   "nodelist": "nid002811",
+   "num_nodes": "1",
+   "gpus_on_node": "8"
+  },
+  "slurm_job_id": "28432271",
+  "gpu": "AMD Instinct MI250X",
+  "visible_devices": "0,1,2,3,4,5,6,7",
+  "backend": "hip",
+  "runtime_version": {
+   "runtime": 70051831,
+   "driver": 70051831
+  },
+  "rocm": "/opt/rocm-7.0.2",
+  "cuda": "",
+  "cpu": "AMD EPYC 7A53 64-Core Processor",
+  "cpu_arch": "x86_64",
+  "python": "3.11.7",
+  "numpy": "2.4.6",
+  "pyc2ray": {
+   "source": "/cfs/klemming/projects/supr/cosmic_reion_2026/dardel_data/myPackages/pyC2Ray",
+   "commit": "b3f28de",
+   "branch": "main",
+   "dirty": false
+  }
+ },
+ "params": {
+  "profiles": "e_profiles/dardel/28432271",
+  "peaks": {
+   "bandwidth_Bps": 1638400000000.0,
+   "fp64_flops": 23950000000000.0,
+   "source": "AMD Instinct MI250X data sheet, per GCD (half of the 2-GCD package)"
+  },
+  "kernel": "evolve0D_gpu"
+ },
+ "records": [
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 1,
+   "kernel_dispatches": 2001,
+   "kernel_time_s": 1.3174016429999982,
+   "dram_fetch_bytes": 1945494400.0,
+   "dram_write_bytes": 2127680.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 72164435.0,
+    "SQ_INSTS_VALU_MUL_F64": 44730290.0,
+    "SQ_INSTS_VALU_FMA_F64": 99242610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 12158075.0
+   },
+   "fp64_flops": 20962433280.0,
+   "arithmetic_intensity": 10.763090794287976,
+   "achieved_bandwidth_Bps": 1478381395.9460826,
+   "achieved_fp64_flops": 15911953193.153889,
+   "valid": true,
+   "bandwidth_fraction": 0.0009023323949866227,
+   "fp64_fraction": 0.0006643821792548597
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 8,
+   "kernel_dispatches": 251,
+   "kernel_time_s": 0.16929573600000006,
+   "dram_fetch_bytes": 2520567488.0,
+   "dram_write_bytes": 2415077088.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 72164509.0,
+    "SQ_INSTS_VALU_MUL_F64": 44730290.0,
+    "SQ_INSTS_VALU_FMA_F64": 99242610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 12158075.0
+   },
+   "fp64_flops": 20962438016.0,
+   "arithmetic_intensity": 4.247153070529364,
+   "achieved_bandwidth_Bps": 29153980440.47606,
+   "achieved_fp64_flops": 123821417545.9209,
+   "valid": true,
+   "bandwidth_fraction": 0.017794177514939002,
+   "fp64_fraction": 0.005169996557240956
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 64,
+   "kernel_dispatches": 33,
+   "kernel_time_s": 0.048051487000000004,
+   "dram_fetch_bytes": 11235387008.0,
+   "dram_write_bytes": 2545363072.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 72165449.0,
+    "SQ_INSTS_VALU_MUL_F64": 44730290.0,
+    "SQ_INSTS_VALU_FMA_F64": 99242610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 12158075.0
+   },
+   "fp64_flops": 20962498176.0,
+   "arithmetic_intensity": 1.5211434830693917,
+   "achieved_bandwidth_Bps": 286791334470.04456,
+   "achieved_fp64_flops": 436250769429.88257,
+   "valid": true,
+   "bandwidth_fraction": 0.1750435391052518,
+   "fp64_fraction": 0.01821506344174875
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "15",
+   "batch_size": 256,
+   "kernel_dispatches": 9,
+   "kernel_time_s": 0.041278525999999996,
+   "dram_fetch_bytes": 13067160832.0,
+   "dram_write_bytes": 2492482080.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 72168573.0,
+    "SQ_INSTS_VALU_MUL_F64": 44730290.0,
+    "SQ_INSTS_VALU_FMA_F64": 99242610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 12158075.0
+   },
+   "fp64_flops": 20962698112.0,
+   "arithmetic_intensity": 1.3472480204435169,
+   "achieved_bandwidth_Bps": 376942793742.1991,
+   "achieved_fp64_flops": 507835432689.6266,
+   "valid": true,
+   "bandwidth_fraction": 0.23006762313366644,
+   "fp64_fraction": 0.02120398466344996
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 1,
+   "kernel_dispatches": 2001,
+   "kernel_time_s": 10.645771343999995,
+   "dram_fetch_bytes": 13166195392.0,
+   "dram_write_bytes": 9529138560.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 548530435.0,
+    "SQ_INSTS_VALU_MUL_F64": 336560290.0,
+    "SQ_INSTS_VALU_FMA_F64": 748040610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 91510075.0
+   },
+   "fp64_flops": 158251649280.0,
+   "arithmetic_intensity": 6.972871587379936,
+   "achieved_bandwidth_Bps": 2131863743.7005627,
+   "achieved_fp64_flops": 14865212126.615076,
+   "valid": true,
+   "bandwidth_fraction": 0.001301186367004738,
+   "fp64_fraction": 0.0006206769155162871
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 8,
+   "kernel_dispatches": 251,
+   "kernel_time_s": 1.4657198849999993,
+   "dram_fetch_bytes": 81616619904.0,
+   "dram_write_bytes": 20843460896.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 548531438.0,
+    "SQ_INSTS_VALU_MUL_F64": 336560290.0,
+    "SQ_INSTS_VALU_FMA_F64": 748040610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 91510075.0
+   },
+   "fp64_flops": 158251713472.0,
+   "arithmetic_intensity": 1.5445206780668477,
+   "achieved_bandwidth_Bps": 69904271510.92383,
+   "achieved_fp64_flops": 107968592833.82109,
+   "valid": true,
+   "bandwidth_fraction": 0.042666181342116596,
+   "fp64_fraction": 0.004508083208092739
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 64,
+   "kernel_dispatches": 33,
+   "kernel_time_s": 0.3406378610000001,
+   "dram_fetch_bytes": 96552775232.0,
+   "dram_write_bytes": 19661010816.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 548546440.0,
+    "SQ_INSTS_VALU_MUL_F64": 336560290.0,
+    "SQ_INSTS_VALU_FMA_F64": 748040610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 91510075.0
+   },
+   "fp64_flops": 158252673600.0,
+   "arithmetic_intensity": 1.3617375268596499,
+   "achieved_bandwidth_Bps": 341165206083.77106,
+   "achieved_fp64_flops": 464577463983.0772,
+   "valid": true,
+   "bandwidth_fraction": 0.20823071660386416,
+   "fp64_fraction": 0.019397806429356044
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 1000,
+   "radius": "30",
+   "batch_size": 256,
+   "kernel_dispatches": 9,
+   "kernel_time_s": 0.34501016500000004,
+   "dram_fetch_bytes": 111934327104.0,
+   "dram_write_bytes": 19609226976.0,
+   "f64_instructions": {
+    "SQ_INSTS_VALU_ADD_F64": 548581455.0,
+    "SQ_INSTS_VALU_MUL_F64": 336560290.0,
+    "SQ_INSTS_VALU_FMA_F64": 748040610.0,
+    "SQ_INSTS_VALU_TRANS_F64": 91510075.0
+   },
+   "fp64_flops": 158254914560.0,
+   "arithmetic_intensity": 1.203060960811163,
+   "achieved_bandwidth_Bps": 381274430218.5995,
+   "achieved_fp64_flops": 458696382351.517,
+   "valid": true,
+   "bandwidth_fraction": 0.23271144422521942,
+   "fp64_fraction": 0.019152249785032025
+  }
+ ]
+}

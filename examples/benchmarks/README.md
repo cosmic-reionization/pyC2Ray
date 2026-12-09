@@ -50,6 +50,7 @@ pyc2ray_benchmarks_<system>.ipynb      B-E, one per system
 benchmark_scripts/                     one script per test (B1_grid_size.py, ...), common.py, mpi_scaling.py
 benchmark_scripts/jobs/                Slurm job scripts, <system>_<test>.sh
 benchmark_results/<system>/<test>/<test>_<slurm job id>.json
+benchmark_results/dardel_premerge/          Dardel first pass with the pre-merge hip_port build (867b3ef)
 validation/                            parameter and source files of the validation notebook, its job scripts
 envs/<system>_<build>.sh               environment sourced by the job scripts
 logs/                                  Slurm logs (not tracked)

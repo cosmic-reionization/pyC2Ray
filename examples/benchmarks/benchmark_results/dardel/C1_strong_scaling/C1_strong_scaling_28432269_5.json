@@ -1,0 +1,106 @@
+{
+ "test": "C1_strong_scaling",
+ "meta": {
+  "system": "dardel",
+  "build": "hip",
+  "hostname": "nid002796",
+  "date": "2026-12-09T12:37:25",
+  "slurm": {
+   "job_id": "28432269",
+   "cluster": "dardel",
+   "partition": "gpu",
+   "nodelist": "nid002796",
+   "num_nodes": "1",
+   "gpus_on_node": "8"
+  },
+  "slurm_job_id": "28432269",
+  "gpu": "AMD Instinct MI250X",
+  "visible_devices": "0",
+  "backend": "hip",
+  "runtime_version": {
+   "runtime": 70051831,
+   "driver": 70051831
+  },
+  "rocm": "/opt/rocm-7.0.2",
+  "cuda": "",
+  "cpu": "AMD EPYC 7A53 64-Core Processor",
+  "cpu_arch": "x86_64",
+  "python": "3.11.7",
+  "numpy": "2.4.6",
+  "pyc2ray": {
+   "source": "/cfs/klemming/projects/supr/cosmic_reion_2026/dardel_data/myPackages/pyC2Ray",
+   "commit": "b3f28de",
+   "branch": "main",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 100,
+  "cases": [
+   "15:10000"
+  ],
+  "batch_size": 8,
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0,
+  "nprocs": 1,
+  "mpi": "MPI VERSION    : CRAY MPICH version 9.1.0.794 (ANL base 4.3.0a1)"
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 10000,
+   "batch_size": 8,
+   "nprocs": 1,
+   "sources_per_rank_max": 10000,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": [
+    90177536
+   ],
+   "t_rt_per_rank_s": [
+    [
+     0.5938942478969693,
+     0.5938849085941911,
+     0.5937811406329274,
+     0.5939686512574553,
+     0.5936074769124389
+    ]
+   ],
+   "t_comm_per_rank_s": [
+    [
+     7.214024662971497e-06,
+     7.314607501029968e-06,
+     7.4338167905807495e-06,
+     7.183291018009186e-06,
+     6.3925981521606445e-06
+    ]
+   ],
+   "t_step_per_rank_s": [
+    [
+     0.5939019015058875,
+     0.5938926441594958,
+     0.5937888845801353,
+     0.5939762657508254,
+     0.5936142401769757
+    ]
+   ],
+   "t_rt_max_median_s": 0.5938849085941911,
+   "t_rt_mean_median_s": 0.5938849085941911,
+   "imbalance": 1.0,
+   "t_comm_median_s": 7.214024662971497e-06,
+   "time_median_s": 0.5938926441594958,
+   "valid": true,
+   "check_per_rank": [
+    {
+     "nonfinite": 0,
+     "positive": 1000000,
+     "negative": 0,
+     "num_sources": 10000
+    }
+   ],
+   "sources_per_s": 16838.06004055238
+  }
+ ]
+}
