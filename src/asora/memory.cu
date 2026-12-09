@@ -40,9 +40,21 @@ namespace asora {
     // Initialization function to allocate device memory (pointers above)
     // ========================================================================
     void device_init(int N, int num_src_par, int mpi_rank, int num_gpus) {
-        // int dev_id = 0;
+        // num_gpus is the number of GPUs per node. Use the number of devices
+        // visible to this process if it is not given (<= 0), or if fewer are
+        // visible (e.g. with one GPU bound per task by Slurm's --gpus-per-task).
+        int visible_gpus = 0;
+        try {
+            safe_cuda(cudaGetDeviceCount(&visible_gpus));
+        } catch (const std::exception &) {
+            return;
+        }
+        if (visible_gpus < 1) {
+            std::cerr << "ASORA: no GPU device visible\n";
+            return;
+        }
+        if (num_gpus <= 0 || num_gpus > visible_gpus) num_gpus = visible_gpus;
 
-        // Here num_gpus is the number of gpus per node
         auto dev_id = mpi_rank % num_gpus;
         std::cout << "Number of GPUS " << num_gpus << "; selected ID " << dev_id
                   << "\n";
