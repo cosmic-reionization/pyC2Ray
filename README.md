@@ -43,6 +43,15 @@ The GPU architecture is detected on the build machine; if it has no GPU (e.g. a 
 pip install . -Csetup-args=--native-file=$PWD/hipnative.ini -Csetup-args=-Dgpu-architecture=gfx90a
 ```
 
+### NVIDIA GPUs with HIP
+
+ASORA can also be built with HIP on NVIDIA GPUs, where `hipcc` calls `nvcc`. This needs a HIP installation for the NVIDIA platform (`hipcc` and the headers of the HIP and `hipother` repositories); with CUDA 13, use HIP 7.2 or later. Use the `hipnative_nvidia.ini` native file, for example for the NVIDIA H100 (compute capability 9.0):
+
+```bash
+export HIP_PLATFORM=nvidia
+pip install . -Csetup-args=--native-file=$PWD/hipnative_nvidia.ini -Csetup-args=-Dgpu-architecture=90
+```
+
 If the setuptools method doesn't work, you can alway compile the libraries manually.
 
 Please see our [documentation](https://pyc2ray.readthedocs.io/en/latest/installation.html) for step-by-step instructions on how to install `pyc2ray`.
