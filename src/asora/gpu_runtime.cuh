@@ -8,7 +8,10 @@
 //   - hipcc, HIP_PLATFORM=nvidia        -> HIP on NVIDIA GPUs (via nvcc)
 // Only add mappings for names that are actually used in the sources.
 
-#if defined(__HIPCC__)
+// hipcc defines the platform macro on the command line for both backends, but on
+// NVIDIA __HIPCC__ is only set inside hip/hip_common.h, i.e. after this test.
+#if defined(__HIPCC__) || defined(__HIP_PLATFORM_AMD__) || \
+    defined(__HIP_PLATFORM_NVIDIA__)
 
 #include <hip/hip_runtime.h>
 
@@ -16,6 +19,7 @@
 #define cudaDeviceSynchronize hipDeviceSynchronize
 #define cudaError_t hipError_t
 #define cudaFree hipFree
+#define cudaGetDeviceCount hipGetDeviceCount
 #define cudaGetDeviceProperties hipGetDeviceProperties
 #define cudaGetErrorName hipGetErrorName
 #define cudaGetErrorString hipGetErrorString

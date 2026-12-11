@@ -1,7 +1,6 @@
 import atexit
 import os
 import re
-import subprocess
 
 import numpy as np
 import tools21cm as t2c
@@ -130,14 +129,12 @@ class C2Ray:
             # gpu_ids = os.getenv("CUDA_VISIBLE_DEVICES", default="No GPU Assigned.")
             # tot_gpus = os.getenv('SLURM_JOB_GPUS', default="No GPU on node.")
             # Number of GPUs
+            # Number of GPUs per node; 0 lets ASORA use the number of devices
+            # visible to this process (works for NVIDIA and AMD GPUs alike)
             try:
-                nr_gpus = int(
-                    os.getenv("SLURM_GPUS_ON_NODE", default="No GPU on node.")
-                )
-            except Exception:
-                nr_gpus = int(
-                    subprocess.check_output("nvidia-smi  -L | wc -l", shell=True)
-                )
+                nr_gpus = int(os.environ["SLURM_GPUS_ON_NODE"])
+            except (KeyError, ValueError):
+                nr_gpus = 0
 
             # Allocate GPU memory
             src_batch_size = self._ld["Raytracing"]["source_batch_size"]
