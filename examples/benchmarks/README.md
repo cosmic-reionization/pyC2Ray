@@ -22,6 +22,7 @@ definitions and comparisons between systems are in
 | [`pyc2ray_benchmarks_arrhenius.ipynb`](pyc2ray_benchmarks_arrhenius.ipynb) | **B–E** on Arrhenius (native CUDA): plots and tables |
 | [`pyc2ray_gpu_validation_arrhenius_hip.ipynb`](pyc2ray_gpu_validation_arrhenius_hip.ipynb) | **A** on Arrhenius, HIP build on NVIDIA (`hipcc` → `nvcc`), including the cell-by-cell HIP vs. native CUDA comparison |
 | [`pyc2ray_benchmarks_arrhenius_hip.ipynb`](pyc2ray_benchmarks_arrhenius_hip.ipynb) | **B–E** on Arrhenius, HIP build on NVIDIA, and (F) the point-by-point comparison with native CUDA |
+| [`pyc2ray_benchmarks_comparison.ipynb`](pyc2ray_benchmarks_comparison.ipynb) | **Dardel-GPU vs. Arrhenius** (#43): B–E matched point by point, per GPU and per node, optimal batch size, memory, transfer and chemistry share, fraction of peak bandwidth |
 
 The notebooks are stored with their outputs, so the figures show on GitHub.
 The benchmark notebooks only read `benchmark_results/`; for a test without
@@ -91,6 +92,7 @@ sbatch -N 2 benchmark_scripts/jobs/arrhenius_C_multinode.sh   # P = 8; -N 4 for 
 sbatch benchmark_scripts/jobs/arrhenius_D.sh         # end-to-end evolve3D timestep (three sets, one per GPU)
 sbatch benchmark_scripts/jobs/arrhenius_E.sh         # roofline with Nsight Compute (raw output in e_profiles/, not tracked)
 sbatch benchmark_scripts/jobs/arrhenius_notebook.sh  # execute pyc2ray_benchmarks_arrhenius.ipynb in place
+sbatch benchmark_scripts/jobs/arrhenius_comparison_notebook.sh  # execute pyc2ray_benchmarks_comparison.ipynb (Dardel vs. Arrhenius)
 sbatch validation/jobs/arrhenius_validation_notebook.sh
 ```
 
