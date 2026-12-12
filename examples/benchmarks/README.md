@@ -20,6 +20,7 @@ definitions and comparisons between systems are in
 | [`pyc2ray_benchmarks_dardel.ipynb`](pyc2ray_benchmarks_dardel.ipynb) | **B–E** on Dardel-GPU: plots and tables |
 | [`pyc2ray_gpu_validation_arrhenius.ipynb`](pyc2ray_gpu_validation_arrhenius.ipynb) | **A** on Arrhenius: correctness gate, native CUDA build on a GH200 |
 | [`pyc2ray_benchmarks_arrhenius.ipynb`](pyc2ray_benchmarks_arrhenius.ipynb) | **B–E** on Arrhenius (native CUDA): plots and tables |
+| [`pyc2ray_gpu_validation_arrhenius_hip.ipynb`](pyc2ray_gpu_validation_arrhenius_hip.ipynb) | **A** on Arrhenius, HIP build on NVIDIA (`hipcc` → `nvcc`), including the cell-by-cell HIP vs. native CUDA comparison |
 
 The notebooks are stored with their outputs, so the figures show on GitHub.
 The benchmark notebooks only read `benchmark_results/`; for a test without
@@ -51,8 +52,10 @@ benchmark_scripts/                     one script per test (B1_grid_size.py, ...
 benchmark_scripts/jobs/                Slurm job scripts, <system>_<test>.sh
 benchmark_results/<system>/<test>/<test>_<slurm job id>.json
 benchmark_results/dardel_premerge/          Dardel first pass with the pre-merge hip_port build (867b3ef)
+benchmark_results/arrhenius_hip/       Arrhenius with the HIP build on NVIDIA (BENCH_SYSTEM=arrhenius_hip)
 validation/                            parameter and source files of the validation notebook, its job scripts
 envs/<system>_<build>.sh               environment sourced by the job scripts
+envs/hipcc_nvidia_include.patch        hipcc patch for the HIP build on NVIDIA (see envs/arrhenius_hip.sh)
 logs/                                  Slurm logs (not tracked)
 ```
 
@@ -88,6 +91,17 @@ sbatch benchmark_scripts/jobs/arrhenius_D.sh         # end-to-end evolve3D times
 sbatch benchmark_scripts/jobs/arrhenius_E.sh         # roofline with Nsight Compute (raw output in e_profiles/, not tracked)
 sbatch benchmark_scripts/jobs/arrhenius_notebook.sh  # execute pyc2ray_benchmarks_arrhenius.ipynb in place
 sbatch validation/jobs/arrhenius_validation_notebook.sh
+```
+
+HIP build on NVIDIA (`HIP_PLATFORM=nvidia`; see `envs/arrhenius_hip.sh` for the HIP install and the build,
+which needs PR #53): the same, with `HIP_NV_PATH` set and the `arrhenius_hip_*` job scripts. Results go to
+`benchmark_results/arrhenius_hip/`, labelled `hip-nvidia`:
+
+```bash
+export PYC2RAY_VENV=/path/to/venv HIP_NV_PATH=/path/to/hip_nv  # venv with pyC2Ray built with HIP for NVIDIA
+export PYC2RAY_SRC=/path/to/pyC2Ray                             # its checkout, for the tests
+sbatch validation/jobs/arrhenius_hip_pytest.sh
+sbatch validation/jobs/arrhenius_hip_validation_notebook.sh     # needs the native CUDA validation outputs (section 4)
 ```
 
 Then re-execute the results notebook of the system (no GPU needed; it only reads `benchmark_results/`,

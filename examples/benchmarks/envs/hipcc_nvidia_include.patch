@@ -1,0 +1,21 @@
+--- a/amd/hipcc/src/hipBin_nvidia.h
++++ b/amd/hipcc/src/hipBin_nvidia.h
+@@ -202,6 +202,8 @@
+ 
+ // initialize Hipc flags
+ void HipBinNvidia::initializeHipCFlags() {
++  // local patch: pass the HIP include path and platform macros to nvcc
++  hipCFlags_ = getCppConfig();
+ }
+ 
+ // returns Hipccx flags
+@@ -211,7 +213,8 @@
+ 
+ // initializes the HIPCCX flags
+ void HipBinNvidia::initializeHipCXXFlags() {
+-  string hipCXXFlags = " -Wno-deprecated-gpu-targets ";
++  // local patch: pass the HIP include path and platform macros to nvcc
++  string hipCXXFlags = " -Wno-deprecated-gpu-targets " + getCppConfig() + " ";
+   hipCXXFlags_ = hipCXXFlags;
+ }
+ 
