@@ -1,0 +1,135 @@
+{
+ "test": "C2_weak_scaling",
+ "meta": {
+  "system": "arrhenius_hip",
+  "build": "hip-nvidia",
+  "hostname": "n415",
+  "date": "2026-12-12T11:19:42",
+  "slurm": {
+   "job_id": "6555806",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n415",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "6555806",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/hip_nv",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/pyc2ray_main",
+   "commit": "0a86ee7",
+   "branch": "fix/gpu-count",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 100,
+  "cases": [
+   "15:10000"
+  ],
+  "batch_size": 8,
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0,
+  "nprocs": 2,
+  "mpi": "MPICH Version:      4.3.2"
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 20000,
+   "batch_size": 8,
+   "nprocs": 2,
+   "sources_per_rank_max": 10000,
+   "device_bytes_expected": 88000000,
+   "sources_per_rank": 10000,
+   "device_bytes_used": [
+    90177536,
+    90177536
+   ],
+   "t_rt_per_rank_s": [
+    [
+     0.602996889007045,
+     0.6015200090041617,
+     0.6015547619899735,
+     0.6013498100073775,
+     0.6028022740065353
+    ],
+    [
+     0.6048757700045826,
+     0.6031154439988313,
+     0.6031624199968064,
+     0.6029277729976457,
+     0.602821281994693
+    ]
+   ],
+   "t_comm_per_rank_s": [
+    [
+     0.008047443989198655,
+     0.007124754003598355,
+     0.007702558999881148,
+     0.007612225002958439,
+     0.004849981996812858
+    ],
+    [
+     0.006166291001136415,
+     0.005529446993023157,
+     0.006093300995416939,
+     0.006032821998815052,
+     0.0048290859995177016
+    ]
+   ],
+   "t_step_per_rank_s": [
+    [
+     0.6110583800036693,
+     0.6086581389972707,
+     0.6092717849969631,
+     0.608978450007271,
+     0.6076633920019958
+    ],
+    [
+     0.6110587959992699,
+     0.6086581709969323,
+     0.6092719769949326,
+     0.6089785779913655,
+     0.6076639039965812
+    ]
+   ],
+   "t_rt_max_median_s": 0.6031154439988313,
+   "t_rt_mean_median_s": 0.60235859099339,
+   "imbalance": 1.0013244131165926,
+   "t_comm_median_s": 0.007612225002958439,
+   "time_median_s": 0.6089785779913655,
+   "valid": true,
+   "check_per_rank": [
+    {
+     "nonfinite": 0,
+     "positive": 1000000,
+     "negative": 0,
+     "num_sources": 10000
+    },
+    {
+     "nonfinite": 0,
+     "positive": 1000000,
+     "negative": 0,
+     "num_sources": 10000
+    }
+   ],
+   "sources_per_s": 32841.87773232899
+  }
+ ]
+}

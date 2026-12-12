@@ -21,6 +21,7 @@ definitions and comparisons between systems are in
 | [`pyc2ray_gpu_validation_arrhenius.ipynb`](pyc2ray_gpu_validation_arrhenius.ipynb) | **A** on Arrhenius: correctness gate, native CUDA build on a GH200 |
 | [`pyc2ray_benchmarks_arrhenius.ipynb`](pyc2ray_benchmarks_arrhenius.ipynb) | **B–E** on Arrhenius (native CUDA): plots and tables |
 | [`pyc2ray_gpu_validation_arrhenius_hip.ipynb`](pyc2ray_gpu_validation_arrhenius_hip.ipynb) | **A** on Arrhenius, HIP build on NVIDIA (`hipcc` → `nvcc`), including the cell-by-cell HIP vs. native CUDA comparison |
+| [`pyc2ray_benchmarks_arrhenius_hip.ipynb`](pyc2ray_benchmarks_arrhenius_hip.ipynb) | **B–E** on Arrhenius, HIP build on NVIDIA, and (F) the point-by-point comparison with native CUDA |
 
 The notebooks are stored with their outputs, so the figures show on GitHub.
 The benchmark notebooks only read `benchmark_results/`; for a test without
@@ -102,6 +103,8 @@ export PYC2RAY_VENV=/path/to/venv HIP_NV_PATH=/path/to/hip_nv  # venv with pyC2R
 export PYC2RAY_SRC=/path/to/pyC2Ray                             # its checkout, for the tests
 sbatch validation/jobs/arrhenius_hip_pytest.sh
 sbatch validation/jobs/arrhenius_hip_validation_notebook.sh     # needs the native CUDA validation outputs (section 4)
+sbatch benchmark_scripts/jobs/arrhenius_hip_B1.sh              # B1-B5, C, C_multinode, D, E: as for native CUDA
+sbatch benchmark_scripts/jobs/arrhenius_hip_notebook.sh        # execute pyc2ray_benchmarks_arrhenius_hip.ipynb
 ```
 
 Then re-execute the results notebook of the system (no GPU needed; it only reads `benchmark_results/`,

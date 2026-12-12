@@ -1,0 +1,456 @@
+{
+ "test": "B4_batch_size",
+ "meta": {
+  "system": "arrhenius_hip",
+  "build": "hip-nvidia",
+  "hostname": "n498",
+  "date": "2026-12-12T11:16:38",
+  "slurm": {
+   "job_id": "6555804",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n498",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "6555804",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0,1,2,3",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/hip_nv",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/pyc2ray_main",
+   "commit": "0a86ee7",
+   "branch": "fix/gpu-count",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 256,
+  "num_sources": [
+   100,
+   10000
+  ],
+  "batch_sizes": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "radius": "30",
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0
+ },
+ "records": [
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 1,
+   "device_bytes_expected": 536870912,
+   "device_bytes_used": 536870912,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406015488,
+   "times_s": [
+    0.3330583230126649,
+    0.3336310089798644,
+    0.3336210240086075,
+    0.3336095369886607,
+    0.3335781790083274
+   ],
+   "time_median_s": 0.3336095369886607,
+   "valid": true,
+   "time_per_source_s": 0.003336095369886607,
+   "sources_per_s": 299.75162251851026
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 2,
+   "device_bytes_expected": 671088640,
+   "device_bytes_used": 671088640,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405818880,
+   "times_s": [
+    0.17093615600606427,
+    0.1708848930138629,
+    0.1708418869820889,
+    0.1708550690091215,
+    0.17085199899156578
+   ],
+   "time_median_s": 0.1708550690091215,
+   "valid": true,
+   "time_per_source_s": 0.0017085506900912152,
+   "sources_per_s": 585.2913851485511
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 4,
+   "device_bytes_expected": 939524096,
+   "device_bytes_used": 939524096,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406408704,
+   "times_s": [
+    0.08758968900656328,
+    0.08756415301468223,
+    0.0875378190248739,
+    0.08750969098764472,
+    0.08937187201809138
+   ],
+   "time_median_s": 0.08756415301468223,
+   "valid": true,
+   "time_per_source_s": 0.0008756415301468223,
+   "sources_per_s": 1142.0198398222683
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "device_bytes_used": 1476395008,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406212096,
+   "times_s": [
+    0.047325290011940524,
+    0.04731466801604256,
+    0.04730065100011416,
+    0.047305866988608614,
+    0.04730833199573681
+   ],
+   "time_median_s": 0.04730833199573681,
+   "valid": true,
+   "time_per_source_s": 0.00047308331995736807,
+   "sources_per_s": 2113.7925558020415
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 16,
+   "device_bytes_expected": 2550136832,
+   "device_bytes_used": 2550136832,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406212096,
+   "times_s": [
+    0.027724098996259272,
+    0.027707044006092474,
+    0.027700259000994265,
+    0.027680514991516247,
+    0.027692610980011523
+   ],
+   "time_median_s": 0.027700259000994265,
+   "valid": true,
+   "time_per_source_s": 0.00027700259000994264,
+   "sources_per_s": 3610.074548270853
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 32,
+   "device_bytes_expected": 4697620480,
+   "device_bytes_used": 4697620480,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406212096,
+   "times_s": [
+    0.017809698008932173,
+    0.017798882006900385,
+    0.017780676018446684,
+    0.017778467008611187,
+    0.017786787007935345
+   ],
+   "time_median_s": 0.017786787007935345,
+   "valid": true,
+   "time_per_source_s": 0.00017786787007935346,
+   "sources_per_s": 5622.150867123236
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 64,
+   "device_bytes_expected": 8992587776,
+   "device_bytes_used": 8992587776,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406015488,
+   "times_s": [
+    0.010970910981995985,
+    0.010945822985377163,
+    0.010948510986054316,
+    0.010943711007712409,
+    0.01093977500568144
+   ],
+   "time_median_s": 0.010945822985377163,
+   "valid": true,
+   "time_per_source_s": 0.00010945822985377163,
+   "sources_per_s": 9135.90509672894
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 128,
+   "device_bytes_expected": 17582522368,
+   "device_bytes_used": 17582522368,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406015488,
+   "times_s": [
+    0.12268247798783705,
+    0.0073576520080678165,
+    0.007133114006137475,
+    0.0071927609969861805,
+    0.007175960985478014
+   ],
+   "time_median_s": 0.0071927609969861805,
+   "valid": true,
+   "time_per_source_s": 7.19276099698618e-05,
+   "sources_per_s": 13902.867068974032
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 256,
+   "device_bytes_expected": 34762391552,
+   "device_bytes_used": 34762391552,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406146560,
+   "times_s": [
+    0.007186040980741382,
+    0.0071203789848368615,
+    0.0071822959871497005,
+    0.007136761996662244,
+    0.007125498988898471
+   ],
+   "time_median_s": 0.007136761996662244,
+   "valid": true,
+   "time_per_source_s": 7.136761996662244e-05,
+   "sources_per_s": 14011.956689429813
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 1,
+   "device_bytes_expected": 536870912,
+   "device_bytes_used": 538968064,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405949952,
+   "times_s": [
+    33.144050823000725,
+    33.143253638001624,
+    33.144508841010975,
+    33.1436912289937
+   ],
+   "time_median_s": 33.143871025997214,
+   "valid": true,
+   "time_per_source_s": 0.0033143871025997215,
+   "sources_per_s": 301.7149080792721
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 2,
+   "device_bytes_expected": 671088640,
+   "device_bytes_used": 673185792,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101407260672,
+   "times_s": [
+    16.917707497021183,
+    16.916845988016576,
+    16.916803930012975,
+    16.917085716006113,
+    16.915746335987933
+   ],
+   "time_median_s": 16.916845988016576,
+   "valid": true,
+   "time_per_source_s": 0.0016916845988016575,
+   "sources_per_s": 591.1267388190282
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 4,
+   "device_bytes_expected": 939524096,
+   "device_bytes_used": 939524096,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405622272,
+   "times_s": [
+    8.75503021699842,
+    8.555670414003544,
+    8.555761828989489,
+    8.55579978498281,
+    8.555088802007958
+   ],
+   "time_median_s": 8.555761828989489,
+   "valid": true,
+   "time_per_source_s": 0.000855576182898949,
+   "sources_per_s": 1168.8029891291503
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 8,
+   "device_bytes_expected": 1476395008,
+   "device_bytes_used": 1476395008,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405556736,
+   "times_s": [
+    4.365536983998027,
+    4.365573559014592,
+    4.3654201249883045,
+    4.365311414003372,
+    4.3664109950186685
+   ],
+   "time_median_s": 4.365536983998027,
+   "valid": true,
+   "time_per_source_s": 0.0004365536983998027,
+   "sources_per_s": 2290.6689455742153
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 16,
+   "device_bytes_expected": 2550136832,
+   "device_bytes_used": 2550136832,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405491200,
+   "times_s": [
+    2.3211097790044732,
+    2.321058997011278,
+    2.3208738190005533,
+    2.320937431009952,
+    2.3206504019908607
+   ],
+   "time_median_s": 2.320937431009952,
+   "valid": true,
+   "time_per_source_s": 0.0002320937431009952,
+   "sources_per_s": 4308.603871173088
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 32,
+   "device_bytes_expected": 4697620480,
+   "device_bytes_used": 4697620480,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405622272,
+   "times_s": [
+    1.2959746239939705,
+    1.2959768639993854,
+    1.2963089820113964,
+    1.2964714719855692,
+    1.2960080949997064
+   ],
+   "time_median_s": 1.2960080949997064,
+   "valid": true,
+   "time_per_source_s": 0.00012960080949997064,
+   "sources_per_s": 7716.001187478899
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 64,
+   "device_bytes_expected": 8992587776,
+   "device_bytes_used": 8992587776,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405425664,
+   "times_s": [
+    0.7485358630074188,
+    0.7482623030082323,
+    0.7480184710002504,
+    0.7481863059801981,
+    0.7481309789873194
+   ],
+   "time_median_s": 0.7481863059801981,
+   "valid": true,
+   "time_per_source_s": 7.481863059801981e-05,
+   "sources_per_s": 13365.654944591655
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 128,
+   "device_bytes_expected": 17582522368,
+   "device_bytes_used": 17582522368,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405622272,
+   "times_s": [
+    0.44261876700329594,
+    0.44261614201241173,
+    0.4427799780096393,
+    0.4427254519832786,
+    0.44282855198252946
+   ],
+   "time_median_s": 0.4427254519832786,
+   "valid": true,
+   "time_per_source_s": 4.427254519832786e-05,
+   "sources_per_s": 22587.36188579845
+  },
+  {
+   "mesh_size": 256,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 10000,
+   "batch_size": 256,
+   "device_bytes_expected": 34762391552,
+   "device_bytes_used": 34762391552,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101405425664,
+   "times_s": [
+    0.3723434670246206,
+    0.3722647159884218,
+    0.37232119499822147,
+    0.3722294859762769,
+    0.3723083619843237
+   ],
+   "time_median_s": 0.3723083619843237,
+   "valid": true,
+   "time_per_source_s": 3.723083619843237e-05,
+   "sources_per_s": 26859.45581963871
+  }
+ ]
+}

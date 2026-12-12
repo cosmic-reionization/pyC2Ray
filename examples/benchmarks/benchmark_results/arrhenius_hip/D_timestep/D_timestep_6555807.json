@@ -1,0 +1,245 @@
+{
+ "test": "D_timestep",
+ "meta": {
+  "system": "arrhenius_hip",
+  "build": "hip-nvidia",
+  "hostname": "n497",
+  "date": "2026-12-12T11:12:39",
+  "slurm": {
+   "job_id": "6555807",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n497",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "6555807",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "1",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/hip_nv",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/pyc2ray_main",
+   "commit": "0a86ee7",
+   "branch": "fix/gpu-count",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_sizes": [
+   256
+  ],
+  "cases": [
+   "15:100",
+   "15:10000",
+   "30:10000",
+   "15:100000"
+  ],
+  "batch_sizes": [
+   64
+  ],
+  "steps": 3,
+  "zred": 9.0,
+  "box_cMpc": 100.0,
+  "dt_Myr": 10.0,
+  "ndens": 0.00019,
+  "temp": 10000.0,
+  "xh0": 0.0002,
+  "num_tau": 10000
+ },
+ "records": [
+  {
+   "mesh_size": 256,
+   "num_sources": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 64,
+   "device_bytes_expected": 8992587776,
+   "steps": [
+    {
+     "t_step_s": 1.8008910529897548,
+     "t_raytracing_s": 0.06812611999339424,
+     "t_chemistry_s": 1.4242936779919546,
+     "t_other_s": 0.308471255004406,
+     "iterations": 2,
+     "mean_xHII": 0.00020011961981441273,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.72154518897878,
+     "t_raytracing_s": 0.015170372003922239,
+     "t_chemistry_s": 1.4137743589817546,
+     "t_other_s": 0.2926004579931032,
+     "iterations": 2,
+     "mean_xHII": 0.00020023907212027634,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.7188265860022511,
+     "t_raytracing_s": 0.015048841014504433,
+     "t_chemistry_s": 1.4194137980230153,
+     "t_other_s": 0.28436394696473144,
+     "iterations": 2,
+     "mean_xHII": 0.00020035820149014776,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 1.7470876093235954,
+   "time_per_iteration_s": 0.8735438046617977,
+   "raytracing_per_iteration_s": 0.016390888835303485,
+   "chemistry_per_iteration_s": 0.7095803058327874,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.01876367132115304,
+   "chemistry_fraction": 0.8123007707753241,
+   "other_fraction": 0.16893555790352285
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 10000,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 64,
+   "device_bytes_expected": 8992587776,
+   "steps": [
+    {
+     "t_step_s": 1.899518967984477,
+     "t_raytracing_s": 0.19203122801263817,
+     "t_chemistry_s": 1.4129505780292675,
+     "t_other_s": 0.2945371619425714,
+     "iterations": 2,
+     "mean_xHII": 0.00021224104353433765,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.9049549250048585,
+     "t_raytracing_s": 0.19205263501498848,
+     "t_chemistry_s": 1.4218076430261135,
+     "t_other_s": 0.29109464696375653,
+     "iterations": 2,
+     "mean_xHII": 0.00022446183604785412,
+     "valid": true
+    },
+    {
+     "t_step_s": 1.9115205759881064,
+     "t_raytracing_s": 0.19212738401256502,
+     "t_chemistry_s": 1.4281683079898357,
+     "t_other_s": 0.2912248839857057,
+     "iterations": 2,
+     "mean_xHII": 0.00023664370769808699,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 1.9053314896591473,
+   "time_per_iteration_s": 0.9526657448295737,
+   "raytracing_per_iteration_s": 0.09603520784003194,
+   "chemistry_per_iteration_s": 0.7104877548408695,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.10080682375874875,
+   "chemistry_fraction": 0.7457891277154839,
+   "other_fraction": 0.15340404852576742
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 10000,
+   "radius": "30",
+   "R_max": 30.0,
+   "batch_size": 64,
+   "device_bytes_expected": 8992587776,
+   "steps": [
+    {
+     "t_step_s": 3.2265867209935095,
+     "t_raytracing_s": 1.502298053004779,
+     "t_chemistry_s": 1.4243808139872272,
+     "t_other_s": 0.29990785400150344,
+     "iterations": 2,
+     "mean_xHII": 0.00021224104353560668,
+     "valid": true
+    },
+    {
+     "t_step_s": 3.2393563050136436,
+     "t_raytracing_s": 1.504424036014825,
+     "t_chemistry_s": 1.4373302000167314,
+     "t_other_s": 0.2976020689820871,
+     "iterations": 2,
+     "mean_xHII": 0.0002244618360504125,
+     "valid": true
+    },
+    {
+     "t_step_s": 3.22274293602095,
+     "t_raytracing_s": 1.504760536015965,
+     "t_chemistry_s": 1.4254300610045902,
+     "t_other_s": 0.29255233900039457,
+     "iterations": 2,
+     "mean_xHII": 0.0002366437077019555,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 3.229561987342701,
+   "time_per_iteration_s": 1.6147809936713504,
+   "raytracing_per_iteration_s": 0.7519137708392615,
+   "chemistry_per_iteration_s": 0.7145235125014248,
+   "iterations_per_step": 2.0,
+   "raytracing_fraction": 0.46564442719239446,
+   "chemistry_fraction": 0.44248942444937445,
+   "other_fraction": 0.09186614835823113
+  },
+  {
+   "mesh_size": 256,
+   "num_sources": 100000,
+   "radius": "15",
+   "R_max": 15.0,
+   "batch_size": 64,
+   "device_bytes_expected": 8992587776,
+   "steps": [
+    {
+     "t_step_s": 5.234183727006894,
+     "t_raytracing_s": 2.6980452950519975,
+     "t_chemistry_s": 2.1508431099937297,
+     "t_other_s": 0.38529532196116634,
+     "iterations": 3,
+     "mean_xHII": 0.0003213994249608921,
+     "valid": true
+    },
+    {
+     "t_step_s": 5.2464759509894066,
+     "t_raytracing_s": 2.7084200109820813,
+     "t_chemistry_s": 2.1552056619839277,
+     "t_other_s": 0.38285027802339755,
+     "iterations": 3,
+     "mean_xHII": 0.00044261062168352136,
+     "valid": true
+    },
+    {
+     "t_step_s": 5.2642897609912325,
+     "t_raytracing_s": 2.708831199008273,
+     "t_chemistry_s": 2.171707481960766,
+     "t_other_s": 0.3837510800221935,
+     "iterations": 3,
+     "mean_xHII": 0.000563450985790095,
+     "valid": true
+    }
+   ],
+   "valid": true,
+   "time_per_step_s": 5.248316479662511,
+   "time_per_iteration_s": 1.7494388265541703,
+   "raytracing_per_iteration_s": 0.9016996116713725,
+   "chemistry_per_iteration_s": 0.719750694882047,
+   "iterations_per_step": 3.0,
+   "raytracing_fraction": 0.5154222016710521,
+   "chemistry_fraction": 0.4114180410067402,
+   "other_fraction": 0.07315975732220766
+  }
+ ]
+}

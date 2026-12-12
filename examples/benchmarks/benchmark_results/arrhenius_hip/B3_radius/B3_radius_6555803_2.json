@@ -1,0 +1,227 @@
+{
+ "test": "B3_radius",
+ "meta": {
+  "system": "arrhenius_hip",
+  "build": "hip-nvidia",
+  "hostname": "n133",
+  "date": "2026-12-12T11:48:36",
+  "slurm": {
+   "job_id": "6555803",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n133",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "6555803",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0,1,2,3",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/hip_nv",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/pyc2ray_main",
+   "commit": "0a86ee7",
+   "branch": "fix/gpu-count",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 100,
+  "num_sources": [
+   100
+  ],
+  "batch_size": 8,
+  "radii": [
+   "5",
+   "10",
+   "15",
+   "30",
+   "60",
+   "120",
+   "box"
+  ],
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "radius": "5",
+   "R_max": 5.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406867456,
+   "times_s": [
+    0.0008117219995256164,
+    0.0007902199995442061,
+    0.0007994670004336513,
+    0.000789355000051728,
+    0.0007939639999676729
+   ],
+   "time_median_s": 0.0007939639999676729,
+   "valid": true,
+   "time_per_source_s": 7.939639999676729e-06,
+   "sources_per_s": 125950.29498071905,
+   "device_bytes_used_after_calls": 90177536,
+   "device_bytes_docs_formula": 192025827.41699797,
+   "rate_fraction": 0.10189902716606912,
+   "cells_within_1pc": 5.8e-05,
+   "median_rel_deficit": 1.0
+  },
+  {
+   "mesh_size": 100,
+   "radius": "10",
+   "R_max": 10.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406867456,
+   "times_s": [
+    0.0025015339997480623,
+    0.0024873269994714065,
+    0.002496061999408994,
+    0.002497053999832133,
+    0.002483806999407534
+   ],
+   "time_median_s": 0.002496061999408994,
+   "valid": true,
+   "time_per_source_s": 2.496061999408994e-05,
+   "sources_per_s": 40063.10741627313,
+   "device_bytes_used_after_calls": 90177536,
+   "device_bytes_docs_formula": 192184219.33598375,
+   "rate_fraction": 0.20401070521193151,
+   "cells_within_1pc": 6.3e-05,
+   "median_rel_deficit": 1.0
+  },
+  {
+   "mesh_size": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406867456,
+   "times_s": [
+    0.00617711699942447,
+    0.006167229999846313,
+    0.006170302000100492,
+    0.006169917000079295,
+    0.006161438000162889
+   ],
+   "time_median_s": 0.006169917000079295,
+   "valid": true,
+   "time_per_source_s": 6.169917000079295e-05,
+   "sources_per_s": 16207.673457959778,
+   "device_bytes_used_after_calls": 90177536,
+   "device_bytes_docs_formula": 192614140.25894517,
+   "rate_fraction": 0.3011042778394085,
+   "cells_within_1pc": 6.5e-05,
+   "median_rel_deficit": 0.8311317238543384
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406867456,
+   "times_s": [
+    0.0413872610006365,
+    0.041392957999960345,
+    0.04139814100017247,
+    0.041390014000171504,
+    0.041388253000150144
+   ],
+   "time_median_s": 0.041390014000171504,
+   "valid": true,
+   "time_per_source_s": 0.00041390014000171506,
+   "sources_per_s": 2416.041705122053,
+   "device_bytes_used_after_calls": 90177536,
+   "device_bytes_docs_formula": 196890722.07156143,
+   "rate_fraction": 0.5652183277712769,
+   "cells_within_1pc": 7.7e-05,
+   "median_rel_deficit": 0.5160321967282171
+  },
+  {
+   "mesh_size": 100,
+   "radius": "60",
+   "R_max": 60.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406867456,
+   "times_s": [
+    0.2511305670004731,
+    0.25096202600070683,
+    0.2509850030000962,
+    0.2511040059998777,
+    0.25107197600027575
+   ],
+   "time_median_s": 0.25107197600027575,
+   "valid": true,
+   "time_per_source_s": 0.0025107197600027576,
+   "sources_per_s": 398.2921614473221,
+   "device_bytes_used_after_calls": 90177536,
+   "device_bytes_docs_formula": 231103376.57249135,
+   "rate_fraction": 0.9568046156313815,
+   "cells_within_1pc": 0.008231,
+   "median_rel_deficit": 0.04850234271810214
+  },
+  {
+   "mesh_size": 100,
+   "radius": "box",
+   "R_max": 86.60254037844386,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101406867456,
+   "times_s": [
+    0.36346424000021216,
+    0.3635882689995924,
+    0.36349691200030065,
+    0.363433451999299,
+    0.3633599929999036
+   ],
+   "time_median_s": 0.36346424000021216,
+   "valid": true,
+   "time_per_source_s": 0.0036346424000021217,
+   "sources_per_s": 275.13023014297534,
+   "device_bytes_used_after_calls": 90177536,
+   "device_bytes_docs_formula": 309578707.6535926,
+   "rate_fraction": 1.0,
+   "cells_within_1pc": 1.0,
+   "median_rel_deficit": 0.0
+  },
+  {
+   "mesh_size": 100,
+   "radius": "120",
+   "R_max": 120.0,
+   "batch_size": 8,
+   "skipped": "R >= box radius 86.6"
+  }
+ ]
+}

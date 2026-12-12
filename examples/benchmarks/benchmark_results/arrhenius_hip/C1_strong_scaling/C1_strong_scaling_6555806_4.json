@@ -1,0 +1,106 @@
+{
+ "test": "C1_strong_scaling",
+ "meta": {
+  "system": "arrhenius_hip",
+  "build": "hip-nvidia",
+  "hostname": "n415",
+  "date": "2026-12-12T11:19:03",
+  "slurm": {
+   "job_id": "6555806",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n415",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "6555806",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0,1,2,3",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/hip_nv",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/pyc2ray_main",
+   "commit": "0a86ee7",
+   "branch": "fix/gpu-count",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 100,
+  "cases": [
+   "15:10000"
+  ],
+  "batch_size": 8,
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0,
+  "nprocs": 1,
+  "mpi": "MPICH Version:      4.3.2"
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "radius": "15",
+   "R_max": 15.0,
+   "num_sources": 10000,
+   "batch_size": 8,
+   "nprocs": 1,
+   "sources_per_rank_max": 10000,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": [
+    90177536
+   ],
+   "t_rt_per_rank_s": [
+    [
+     0.6010243150085444,
+     0.6014812909998,
+     0.6014860279974528,
+     0.6014486530038994,
+     0.6035059919959167
+    ]
+   ],
+   "t_comm_per_rank_s": [
+    [
+     1.92949955817312e-05,
+     1.593500201124698e-05,
+     9.470997611060739e-06,
+     1.5999001334421337e-05,
+     4.060700302943587e-05
+    ]
+   ],
+   "t_step_per_rank_s": [
+    [
+     0.6010447940061567,
+     0.6014980259933509,
+     0.601495947004878,
+     0.6014654519967735,
+     0.6035472709918395
+    ]
+   ],
+   "t_rt_max_median_s": 0.6014812909998,
+   "t_rt_mean_median_s": 0.6014812909998,
+   "imbalance": 1.0,
+   "t_comm_median_s": 1.5999001334421337e-05,
+   "time_median_s": 0.601495947004878,
+   "valid": true,
+   "check_per_rank": [
+    {
+     "nonfinite": 0,
+     "positive": 1000000,
+     "negative": 0,
+     "num_sources": 10000
+    }
+   ],
+   "sources_per_s": 16625.215930040013
+  }
+ ]
+}

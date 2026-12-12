@@ -1,0 +1,258 @@
+{
+ "test": "B4_batch_size",
+ "meta": {
+  "system": "arrhenius_hip",
+  "build": "hip-nvidia",
+  "hostname": "n498",
+  "date": "2026-12-12T11:17:06",
+  "slurm": {
+   "job_id": "6555804",
+   "cluster": "arrhenius",
+   "partition": "gpu",
+   "nodelist": "n498",
+   "num_nodes": "1",
+   "gpus_on_node": "4"
+  },
+  "slurm_job_id": "6555804",
+  "gpu": "NVIDIA GH200 120GB",
+  "visible_devices": "0,1,2,3",
+  "backend": "cuda",
+  "runtime_version": {
+   "runtime": 13000,
+   "driver": 13000
+  },
+  "rocm": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/hip_nv",
+  "cuda": "/software/sse2/el9_gh200/manual/CUDA/13.0.3_580.126.20",
+  "cpu": "Neoverse-V2",
+  "cpu_arch": "aarch64",
+  "python": "3.13.5",
+  "numpy": "2.3.2",
+  "pyc2ray": {
+   "source": "/nobackup/proj/disk/cosmic_reion_2026/personal/sgiri/projects/pyc2ray_benchmarking/pyc2ray_main",
+   "commit": "0a86ee7",
+   "branch": "fix/gpu-count",
+   "dirty": false
+  }
+ },
+ "params": {
+  "mesh_size": 100,
+  "num_sources": [
+   100
+  ],
+  "batch_sizes": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256
+  ],
+  "radius": "30",
+  "warmup": 1,
+  "repeats": 5,
+  "max_seconds": 120.0
+ },
+ "records": [
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 1,
+   "device_bytes_expected": 32000000,
+   "device_bytes_used": 33554432,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101394153472,
+   "times_s": [
+    0.2730543299985584,
+    0.2730081240006257,
+    0.2729754210158717,
+    0.27299817197490484,
+    0.27307554698199965
+   ],
+   "time_median_s": 0.2730081240006257,
+   "valid": true,
+   "time_per_source_s": 0.0027300812400062567,
+   "sources_per_s": 366.28946616903903
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 2,
+   "device_bytes_expected": 40000000,
+   "device_bytes_used": 41943040,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101394677760,
+   "times_s": [
+    0.14273737801704556,
+    0.1426196219981648,
+    0.14244110000436194,
+    0.1425076900050044,
+    0.14244465201045386
+   ],
+   "time_median_s": 0.1425076900050044,
+   "valid": true,
+   "time_per_source_s": 0.001425076900050044,
+   "sources_per_s": 701.7165178699362
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 4,
+   "device_bytes_expected": 56000000,
+   "device_bytes_used": 58720256,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385240576,
+   "times_s": [
+    0.07388193398946896,
+    0.07390190198202617,
+    0.07389540600706823,
+    0.07385384000372142,
+    0.07391674999962561
+   ],
+   "time_median_s": 0.07389540600706823,
+   "valid": true,
+   "time_per_source_s": 0.0007389540600706824,
+   "sources_per_s": 1353.2640985886837
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 8,
+   "device_bytes_expected": 88000000,
+   "device_bytes_used": 90177536,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385437184,
+   "times_s": [
+    0.04108486301265657,
+    0.04116105299908668,
+    0.041141310008242726,
+    0.04110908700386062,
+    0.0411710370099172
+   ],
+   "time_median_s": 0.041141310008242726,
+   "valid": true,
+   "time_per_source_s": 0.0004114131000824273,
+   "sources_per_s": 2430.6469575218885
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 16,
+   "device_bytes_expected": 152000000,
+   "device_bytes_used": 155189248,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385633792,
+   "times_s": [
+    0.023757879011100158,
+    0.02383058101986535,
+    0.02377970199449919,
+    0.023809300997527316,
+    0.02375394297996536
+   ],
+   "time_median_s": 0.02377970199449919,
+   "valid": true,
+   "time_per_source_s": 0.0002377970199449919,
+   "sources_per_s": 4205.267165380473
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 32,
+   "device_bytes_expected": 280000000,
+   "device_bytes_used": 283115520,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385437184,
+   "times_s": [
+    0.014778524986468256,
+    0.014756413991563022,
+    0.014777980977669358,
+    0.014777723990846425,
+    0.014737693010829389
+   ],
+   "time_median_s": 0.014777723990846425,
+   "valid": true,
+   "time_per_source_s": 0.00014777723990846425,
+   "sources_per_s": 6766.941922987715
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 64,
+   "device_bytes_expected": 536000000,
+   "device_bytes_used": 538968064,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385437184,
+   "times_s": [
+    0.008263185998657718,
+    0.008259569993242621,
+    0.00827889799256809,
+    0.008256945991888642,
+    0.00823573098750785
+   ],
+   "time_median_s": 0.008259569993242621,
+   "valid": true,
+   "time_per_source_s": 8.259569993242622e-05,
+   "sources_per_s": 12107.167816461719
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 128,
+   "device_bytes_expected": 1048000000,
+   "device_bytes_used": 1050673152,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385437184,
+   "times_s": [
+    0.0047303090104833245,
+    0.0047396210138686,
+    0.004732548986794427,
+    0.004696837975643575,
+    0.004732550005428493
+   ],
+   "time_median_s": 0.004732548986794427,
+   "valid": true,
+   "time_per_source_s": 4.732548986794427e-05,
+   "sources_per_s": 21130.261996027344
+  },
+  {
+   "mesh_size": 100,
+   "radius": "30",
+   "R_max": 30.0,
+   "num_sources": 100,
+   "batch_size": 256,
+   "device_bytes_expected": 2072000000,
+   "device_bytes_used": 2074083328,
+   "device_bytes_total": 102005473280,
+   "device_bytes_free_before": 101385437184,
+   "times_s": [
+    0.004755205009132624,
+    0.004733573994599283,
+    0.004726885992567986,
+    0.004754691995913163,
+    0.004749701009131968
+   ],
+   "time_median_s": 0.004749701009131968,
+   "valid": true,
+   "time_per_source_s": 4.749701009131968e-05,
+   "sources_per_s": 21053.956829648
+  }
+ ]
+}
