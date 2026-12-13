@@ -25,3 +25,6 @@ extensions = [
     "numpydoc",
     "nbsphinx"
 ]
+
+# Section labels are "<document>:<title>", so pages may share section titles (e.g. docs/benchmarks/*)
+autosectionlabel_prefix_document = True

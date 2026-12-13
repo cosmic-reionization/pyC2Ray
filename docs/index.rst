@@ -45,5 +45,6 @@ Indices and Tables
    installation
    tutorials
    examples
+   benchmarks
    modules
    contributors
