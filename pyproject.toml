@@ -11,7 +11,9 @@ name = "pyc2ray"
 version = "1.0.0"
 description = "Python-wrapped and Accelerated version of C2Ray"
 maintainers = [
-  { name = "Patrick Hirling & Michele Bianco" },
+  { name = "Patrick Hirling" },
+  { name = "Michele Bianco" },
+  { name = "Sambit K. Giri" },
 ]
 requires-python = ">=3.9"
 classifiers = [
