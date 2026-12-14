@@ -9,7 +9,7 @@ HIP on AMD
    * - Build
      - HIP with ROCm 7.0.2: ``hipcc`` with the ``hipnative.ini`` native file and ``gpu-architecture=gfx90a`` (see *AMD GPUs (HIP)* in the `README <https://github.com/cosmic-reionization/pyC2Ray#amd-gpus-hip>`_)
    * - Code
-     - pyC2Ray ``main`` after the HIP port
+     - pyC2Ray `1.0.0 <https://github.com/cosmic-reionization/pyC2Ray/releases/tag/v1.0.0>`_. The runs used commit ``b3f28de``, before PR `#53 <https://github.com/cosmic-reionization/pyC2Ray/pull/53>`_. That PR leaves the AMD build unchanged (the preprocessed ASORA sources are byte-identical) and only changes how the number of GPUs is detected
    * - A GPU
      - one GCD, the device an MPI rank sees; one MPI rank per GCD
 

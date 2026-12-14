@@ -2,6 +2,9 @@
 project = 'pyc2ray'
 copyright = '2024, Michele Bianco'
 author = 'Michele Bianco'
+# Keep in step with pyproject.toml and meson.build
+version = '1.0.0'
+release = version
 
 # --- Option for HTML output ---
 import sphinx_rtd_theme
