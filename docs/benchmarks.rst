@@ -56,7 +56,7 @@ All tests use a synthetic problem (uniform density, randomly placed point source
    * - **E**
      - Roofline: achieved memory bandwidth and FP64 rate of the raytracing kernel, from the GPU profilers.
 
-The benchmark scripts, the Slurm job scripts, the raw results (JSON, one record per point, with the system, GPU, build and pyC2Ray commit) and the notebooks that make these figures are in `examples/benchmarks <https://github.com/cosmic-reionization/pyC2Ray/tree/benchmark/examples/benchmarks>`_ on the ``benchmark`` branch.
+The benchmark scripts, the Slurm job scripts, the raw results (JSON, one record per point, with the system, GPU, build and pyC2Ray commit) and the notebooks that make these figures are in `examples/benchmarks <https://github.com/cosmic-reionization/pyC2Ray/tree/benchmarks-v1.0.0/examples/benchmarks>`_ at the tag ``benchmarks-v1.0.0`` (``benchmark`` branch).
 
 .. toctree::
    :maxdepth: 2

@@ -24,7 +24,7 @@ On NVIDIA, HIP is a thin header layer over the CUDA runtime: only the HIP header
 - **Native file:** ``pip install . -Csetup-args=--native-file=$PWD/hipnative_nvidia.ini -Csetup-args=-Dgpu-architecture=90``, with ``HIP_PLATFORM=nvidia`` set. ``hipnative_nvidia.ini`` declares ``hipcc`` as the CUDA compiler, because Meson does not recognise it as a C++ compiler on NVIDIA.
 - **hipcc:** its NVIDIA backend (HIP 7.2) does not pass the HIP include path and ``-D__HIP_PLATFORM_NVIDIA__`` to ``nvcc``. These need to be added, either by patching ``hipcc`` or in the compiler flags.
 
-The full recipe used here, with the ``hipcc`` patch, is ``envs/arrhenius_hip.sh`` in `examples/benchmarks <https://github.com/cosmic-reionization/pyC2Ray/tree/benchmark/examples/benchmarks>`_ on the ``benchmark`` branch.
+The full recipe used here, with the ``hipcc`` patch, is ``envs/arrhenius_hip.sh`` in `examples/benchmarks <https://github.com/cosmic-reionization/pyC2Ray/tree/benchmarks-v1.0.0/examples/benchmarks>`_ at the tag ``benchmarks-v1.0.0`` (``benchmark`` branch).
 
 A. Correctness
 --------------
