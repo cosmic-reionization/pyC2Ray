@@ -3,6 +3,8 @@ Benchmarks
 
 These pages report how fast the GPU raytracing of ``pyc2ray`` (ASORA) runs, how much memory it needs and how it scales, on NVIDIA and AMD GPUs and with each way of building it. They are meant to help choose a system, a GPU count and the run parameters, in particular ``source_batch_size``, for production simulations.
 
+The results are for **pyC2Ray 1.0.0**. The HIP runs on NVIDIA used exactly the code of 1.0.0; the HIP runs on AMD used the commit before the last code change for 1.0.0, which leaves the AMD build unchanged; the native CUDA runs are a reference from before the HIP port. The *Code* row on each page gives the details.
+
 The same benchmark suite was run with three builds:
 
 .. list-table::

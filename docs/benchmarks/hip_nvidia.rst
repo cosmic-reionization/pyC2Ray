@@ -9,7 +9,7 @@ HIP on NVIDIA
    * - Build
      - HIP for NVIDIA (``HIP_PLATFORM=nvidia``): ``hipcc`` calling ``nvcc`` from CUDA 13.0, ``sm_90``, with the HIP 7.2 headers
    * - Code
-     - pyC2Ray ``main`` after the HIP port, with the fix that makes a ``hipcc`` build on NVIDIA use the HIP runtime (PR `#53 <https://github.com/cosmic-reionization/pyC2Ray/pull/53>`_)
+     - pyC2Ray `1.0.0 <https://github.com/cosmic-reionization/pyC2Ray/releases/tag/v1.0.0>`_. The runs used commit ``0a86ee7`` (PR `#53 <https://github.com/cosmic-reionization/pyC2Ray/pull/53>`_), whose code is identical to 1.0.0
    * - A GPU
      - one GH200; one MPI rank per GPU
 

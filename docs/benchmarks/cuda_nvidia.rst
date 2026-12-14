@@ -9,7 +9,7 @@ CUDA on NVIDIA
    * - Build
      - native CUDA: ``nvcc`` from CUDA 13.0, ``sm_90``
    * - Code
-     - pyC2Ray before the HIP port (tag ``cuda-native-baseline``)
+     - pyC2Ray before the HIP port (tag ``cuda-native-baseline``), as a reference. pyC2Ray `1.0.0 <https://github.com/cosmic-reionization/pyC2Ray/releases/tag/v1.0.0>`_ can still be built with ``nvcc``; it passes the test suite but was not benchmarked. The 1.0.0 HIP build on the same GPUs gives bit-identical results at the same speed (:doc:`hip_nvidia`)
    * - A GPU
      - one GH200; one MPI rank per GPU
 
