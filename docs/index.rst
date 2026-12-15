@@ -48,3 +48,4 @@ Indices and Tables
    benchmarks
    modules
    contributors
+   releasing
