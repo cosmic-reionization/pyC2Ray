@@ -37,8 +37,8 @@ jobs:
 
     - name: Check that the tag matches the package version
       run: |
-        VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
-        echo "tag $TAG, pyproject.toml version $VERSION"
+        VERSION=$(python -c "import re; print(re.search(r\"version:\\s*'([^']+)'\", open('meson.build').read()).group(1))")
+        echo "tag $TAG, meson.build version $VERSION"
         test "$TAG" = "v$VERSION"
 
     - name: Install compilers

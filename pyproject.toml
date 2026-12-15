@@ -8,7 +8,8 @@ requires = [
 
 [project]
 name = "pyc2ray"
-version = "1.0.0"
+# The version is set in meson.build only (meson-python reads it from there)
+dynamic = ["version"]
 description = "Python-wrapped and Accelerated version of C2Ray"
 readme = "README.md"
 license = {text = "GPL-3.0"}

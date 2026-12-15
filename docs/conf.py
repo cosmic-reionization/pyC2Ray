@@ -2,8 +2,14 @@
 project = 'pyc2ray'
 copyright = '2024, Michele Bianco'
 author = 'Michele Bianco'
-# Keep in step with pyproject.toml and meson.build
-version = '1.0.0'
+# The version is set in meson.build only
+import re as _re
+from pathlib import Path as _Path
+
+version = _re.search(
+    r"version:\s*'([^']+)'",
+    (_Path(__file__).resolve().parent.parent / "meson.build").read_text(),
+).group(1)
 release = version
 
 # --- Option for HTML output ---
