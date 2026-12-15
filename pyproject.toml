@@ -10,6 +10,8 @@ requires = [
 name = "pyc2ray"
 version = "1.0.0"
 description = "Python-wrapped and Accelerated version of C2Ray"
+readme = "README.md"
+license = {text = "GPL-3.0"}
 maintainers = [
   { name = "Patrick Hirling" },
   { name = "Michele Bianco" },
@@ -17,6 +19,9 @@ maintainers = [
 ]
 requires-python = ">=3.9"
 classifiers = [
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Astronomy",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
@@ -32,6 +37,12 @@ dependencies = [
   "scipy",
   "tools21cm",
 ]
+
+[project.urls]
+Homepage = "https://github.com/cosmic-reionization/pyC2Ray"
+Documentation = "https://pyc2ray.readthedocs.io"
+Issues = "https://github.com/cosmic-reionization/pyC2Ray/issues"
+Paper = "https://arxiv.org/abs/2311.01492"
 
 [project.optional-dependencies]
 dev = [
