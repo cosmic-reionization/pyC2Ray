@@ -8,7 +8,7 @@ The **pyC2Ray** code is an updated version of the massively parallel ray-tracing
 
 The most time-consuming part of the code is calculating the hydrogen column density along the path of ionizing photons. With the **pyC2Ray** update, we introduce the *Accelerated Short-characteristics Octahedral RAytracing (ASORA)* method, a ray-tracing algorithm specifically designed to run on GPUs.  
 
-The algorithm is written in *C++/CUDA* and wrapped in a *Python* interface, allowing for easy and customized use of the code without compromising computational efficiency.
+The algorithm is written in *C++/CUDA* and wrapped in a *Python* interface, allowing for easy and customized use of the code without compromising computational efficiency. For the detailed code, see the `GitHub repository <https://github.com/cosmic-reionization/pyC2Ray>`_.
 
 
 Reporting Issues and Contributing
@@ -22,12 +22,11 @@ If you encounter any bugs or unexpected behavior in the code, please feel free t
 Acknowledgements
 ================
 
-The updated version of the original code was initially developed by Patrick Hirling (see his `GitHub`_) as part of an astrophysics practical workshop for master’s students supervised by Michele Bianco at EPFL.  
+The updated version of the original code was initially developed by `Patrick Hirling <https://github.com/phirling>`_ as part of an astrophysics practical workshop for master’s students supervised by Michele Bianco at EPFL.  
 
 If you use this code in one of your scientific publications, please acknowledge it by citing the associated paper_.
 
 .. _paper: https://arxiv.org/abs/2311.01492
-.. _GitHub: https://github.com/phirling
 
 
 Indices and Tables
