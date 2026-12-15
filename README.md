@@ -14,20 +14,29 @@ Visit the [ReadTheDocs](https://pyc2ray.readthedocs.io) of `pyc2ray` for the com
 **Requirements**:
 - C++ compiler that supports the c++20 standard, e.g. gcc >= 12.0
 - Fortran compiler, e.g. gfortran >= 12.0
+- MPI library with development files (`mpicc`), for `mpi4py`
 - For NVIDIA GPUs: CUDA toolkit with `nvcc` compiler, at least version 12.0
 - For AMD GPUs: ROCm with the `hipcc` compiler
 
-In your environment simply run
+`pyc2ray` is on [PyPI](https://pypi.org/project/pyc2ray/) as source code, which `pip` compiles on your machine. In your environment simply run
 
 ```bash
-pip install .
+pip install pyc2ray
+```
+
+ASORA is built for NVIDIA GPUs if `nvcc` is found. The GPU architecture is detected with `nvidia-smi`; on a machine without a GPU (e.g. a login node), set it explicitly, for example for the NVIDIA H100 or GH200:
+
+```bash
+pip install pyc2ray -Csetup-args=-Dgpu-architecture=90
 ```
 
 To specify a different host compiler for `nvcc` than the default one, you can run
 
 ```bash
-pip install . -Csetup-args="-Dcuda_ccbindir=my-other-compiler"
+pip install pyc2ray -Csetup-args="-Dcuda_ccbindir=my-other-compiler"
 ```
+
+To install from source instead, for the latest development version or to build with HIP (below), clone the repository and run `pip install .` in it, with the same options.
 
 ### AMD GPUs (HIP)
 
@@ -51,8 +60,6 @@ ASORA can also be built with HIP on NVIDIA GPUs, where `hipcc` calls `nvcc`. Thi
 export HIP_PLATFORM=nvidia
 pip install . -Csetup-args=--native-file=$PWD/hipnative_nvidia.ini -Csetup-args=-Dgpu-architecture=90
 ```
-
-If the setuptools method doesn't work, you can alway compile the libraries manually.
 
 Please see our [documentation](https://pyc2ray.readthedocs.io/en/latest/installation.html) for step-by-step instructions on how to install `pyc2ray`.
 

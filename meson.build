@@ -3,7 +3,7 @@ project(
     'c',
     'cpp',
     'fortran',
-    version: '1.0.0',
+    version: '1.0.0',  # the only place the version is set (also read by pyproject.toml and docs/conf.py)
     meson_version: '>= 1.4.0',
     default_options: [
         'buildtype=release',

@@ -1,41 +1,51 @@
 Installation
 ============
 
-This section explains the different steps required to install ``pyc2ray`` on your local machine or on a high-performance computing (HPC) system.
+``pyc2ray`` is installed with ``pip``. It is distributed as source code, so ``pip`` compiles it on your machine: the chemistry solver of ``C2Ray`` (Fortran) and, if a GPU compiler is found, the GPU raytracing library ASORA (CUDA or HIP).
 
-If you are a **user** and only want to run reionization simulations with the latest version of the code, follow instructions `Step 1 <automatic-installation_>`_ and `Step 5 <test-installation_>`_ below to install and test your setup.
+Requirements
+------------
 
-If you are a **developer** and need to substantially modify the components of ``pyc2ray``, you will need to manually compile the *C++/CUDA* and *Fortran* modules and place them in the correct directories. To do so, follow instructions from `Step 2 <python-environment-and-requirements_>`_ to `Step 5 <test-installation_>`_ below.
+- Python ``>=3.9``
+- A C++ compiler that supports C++20 and a Fortran compiler, e.g. ``gcc`` and ``gfortran`` ``>=12``
+- An MPI library with its development files (``mpicc``), needed to build ``mpi4py``
+- For NVIDIA GPUs: the CUDA toolkit with ``nvcc``, version ``>=12``
+- For AMD GPUs: ROCm with ``hipcc``
 
-Additionally, you can find example Bash scripts summarizing these installation steps in the ``install_scripts/`` directory (`link`_).  You can modify and run the installation script from that directory using:
+On an HPC system, load the modules that provide these before installing. Python dependencies such as ``numpy``, ``astropy`` and ``tools21cm`` are installed by ``pip``. We recommend a dedicated virtual environment:
 
 .. code-block:: bash
-        
-        cd install_scripts/
-        source example_install.sh
 
+        python3 -m venv pyc2ray-env
+        source pyc2ray-env/bin/activate
 
-.. _link: https://github.com/cosmic-reionization/pyC2Ray/tree/main/install_scripts
+*Remark:* without a GPU compiler, ``pyc2ray`` is built without ASORA and uses the CPU raytracing. The CPU version is meant for small test cases and tutorials, with at most a few hundred sources; we strongly recommend **not** using it for large cosmological simulations.
 
-*Remark*: If no GPUs are detected, the CPU version of the raytracing module will be compiled and installed instead. This version is not MPI-optimized (work in progress) and is intended primarily for small test cases and tutorials for students to run on a local machine. We strongly recommend **not using the CPU-only version for large cosmological simulations that include millions of ionizing sources**, but rather limiting it to runs with at most a few hundred sources.
+Install from PyPI
+-----------------
 
-**Requirements**
-----------------
+.. code-block:: bash
 
-Basic requirements for installation are:
+        pip install pyc2ray
 
-- C compiler  
-- Python ``>=3.9``  
-- ``gfortran`` (Fortran compiler)  
-- ``nvcc`` (CUDA compiler)  
-- ``f2py >= 1.24.4`` (provided by ``numpy``)
+To build ASORA for NVIDIA GPUs, ``nvcc`` must be found during the installation. The GPU architecture is detected with ``nvidia-smi`` on the machine where you install; if that machine has no GPU (e.g. a login node), set it explicitly, otherwise it defaults to compute capability 6.0. For example, for the NVIDIA H100 or GH200 (compute capability 9.0):
 
-.. _automatic-installation:
+.. code-block:: bash
 
-1. Automatic Installation
---------------------------------
+        pip install pyc2ray -Csetup-args=-Dgpu-architecture=90
 
-``pyC2Ray`` provides an automatic build system that allows for easy installation. It is good practice to install the code in a dedicated Python or Conda environment (see instruction `Step 2 <python-environment-and-requirements_>`_, no need to install the requirements).
+To use a different host compiler for ``nvcc`` than the default one:
+
+.. code-block:: bash
+
+        pip install pyc2ray -Csetup-args="-Dcuda_ccbindir=my-other-compiler"
+
+``pip`` caches the package it has built. To rebuild with other options or after loading other modules, add ``--no-cache-dir --force-reinstall``.
+
+Install from source
+-------------------
+
+To install the latest development version, or to build ASORA with HIP (see below), install from a clone of the repository. The same build options as above apply:
 
 .. code-block:: bash
 
@@ -43,113 +53,48 @@ Basic requirements for installation are:
         cd pyC2Ray/
         pip install .
 
-After this, no additional steps are required. A compiled version of the code will be available locally and added to your paths.
+AMD GPUs (HIP)
+^^^^^^^^^^^^^^
 
-To uninstall the code, you can simply: 
+ASORA has a single source for CUDA and HIP. To build it with ``hipcc`` instead of ``nvcc``, use the ``hipnative.ini`` native file from the repository. The GPU architecture is detected on the build machine; if it has no GPU, set it explicitly, for example for the AMD MI250X:
 
 .. code-block:: bash
-        
+
+        pip install . -Csetup-args=--native-file=$PWD/hipnative.ini -Csetup-args=-Dgpu-architecture=gfx90a
+
+NVIDIA GPUs with HIP
+^^^^^^^^^^^^^^^^^^^^
+
+ASORA can also be built with HIP on NVIDIA GPUs, where ``hipcc`` calls ``nvcc``. This needs a HIP installation for the NVIDIA platform (``hipcc`` and the headers of the HIP and ``hipother`` repositories); with CUDA 13, use HIP 7.2 or later. Use the ``hipnative_nvidia.ini`` native file, for example for the NVIDIA H100:
+
+.. code-block:: bash
+
+        export HIP_PLATFORM=nvidia
+        pip install . -Csetup-args=--native-file=$PWD/hipnative_nvidia.ini -Csetup-args=-Dgpu-architecture=90
+
+The :doc:`benchmarks <benchmarks>` show that this build gives the same results at the same speed as the ``nvcc`` build.
+
+Check the installation
+----------------------
+
+Check that ``pyc2ray`` imports and whether ASORA was built:
+
+.. code-block:: bash
+
+        python -c "import pyc2ray; from pyc2ray.load_extensions import load_asora; print('ASORA (GPU raytracing) built:', load_asora() is not None)"
+
+To run the test suite, install ``pytest`` and run it from the repository (or from the unpacked source package):
+
+.. code-block:: bash
+
+        pip install pytest pytest-benchmark
+        pytest tests
+
+The ASORA tests are skipped if ASORA was not built; on a GPU node, all tests should pass.
+
+Uninstall
+---------
+
+.. code-block:: bash
+
         pip uninstall pyc2ray
-
-
-.. _python-environment-and-requirements:
-
-2. Python Environment and Requirements
---------------------------------
-
-Start by cloning the repository:
-
-.. code-block:: bash
-
-        git clone https://github.com/cosmic-reionization/pyC2Ray.git
-
-We **strongly recommend** using a virtual environment, as ``pyc2ray`` requires several specific packages, such as ``astropy`` and ``tools21cm``.
-
-To create a virtual environment and install all required Python packages, run:
-
-.. code-block:: bash
-
-        python3 -m venv pyc2ray-env
-        source ./pyc2ray-env/bin/activate
-        cd pyC2Ray/
-        python3 -m pip install -r requirements.txt
-
-This approach helps you keep dependencies for different projects separate.
-
-
-3. Build the Fortran Extension Module
---------------------------------
-
-The chemistry solver in ``pyc2ray`` remains in its original Fortran90 implementation.  
-Therefore, the build requires ``f2py >= 1.24.4`` (provided by ``numpy``).  
-If ``f2py`` is missing or outdated, install the latest ``numpy`` version in your active virtual environment.
-
-To build the ``C2Ray`` Fortran extension module, run:
-
-.. code-block:: bash
-
-        mkdir pyc2ray/lib
-        cd src/c2ray/
-        make
-        cp libc2ray.*.so ../../pyc2ray/lib
-
-The last command moves the resulting shared library file (``libc2ray.*.so``) to the ``pyC2Ray/pyc2ray/lib/`` directory.
-
-
-4. Build the CUDA Extension Module
---------------------------------
-
-.. code-block:: bash
-
-        cd ../asora/
-
-Edit the Makefile to include the correct paths for your Python and NumPy headers.  
-Specifically, update the following lines:
-
-- **Line 3 (``PYTHONINC``)** — path to the Python include directory  
-- **Line 4 (``NUMPYINC``)** — path to the NumPy include directory
-
-You can find these paths by running:
-
-.. code-block:: bash
-
-        python -c "import sysconfig; print(sysconfig.get_path('include'))"
-        python -c "import numpy as np; print(np.get_include())"
-
-Then, build the CUDA extension module and move the resulting library file:
-
-.. code-block:: bash
-
-        make
-        cp libasora.so ../../pyc2ray/lib
-
-Finally, add the ``pyc2ray`` path to your ``PYTHONPATH`` environment variable:
-
-.. code-block:: bash
-
-        cd ../..
-        PYC2RAY_PATH=$(pwd)
-        export PYTHONPATH="$PYC2RAY_PATH:$PYTHONPATH"
-
-.. _test-installation:
-
-5. Test the Installation
---------------------------------
-
-You can quickly verify your installation with:
-
-.. code-block:: bash
-
-        python -c "import pyc2ray as pc2r"
-
-If the build was successful, no error messages should appear.
-
-Additionally, you can run a test simulation using one of the provided test scripts:
-
-.. code-block:: bash
-
-        mkdir results
-        cd pyC2Ray/test/unit_tests_hackathon/1_single_source
-        python run_example.py --gpu
-
-This test performs a radiative transfer simulation with a single source in a uniform volume and checks for errors.
