@@ -153,6 +153,27 @@ Please follow these instructions to ensure a smooth integration, at least until 
 6. In the PR's description on GitHub, specify blocking dependencies with the message "Depends on #..." and close issues with "Closes #...".
 7. Ask the code to be reviewed before merging.
 
+### Releasing
+
+Publishing a GitHub release also publishes the same version on [PyPI](https://pypi.org/project/pyc2ray/): the workflow `.github/workflows/publish.yml` does it with trusted publishing, without a token.
+
+1. **Set the new version in a PR.** Choose the number (z for bug fixes, y for new features, x for breaking changes) and edit the version line in `meson.build`, the only place it is set:
+   ```
+   version: '1.0.1',
+   ```
+   Merge the PR into `main`.
+2. **Publish a GitHub release on `main`**, with the tag `v` plus the version. Either on GitHub (*Releases → Draft a new release*, tag `v1.0.1`, target `main`, notes, *Publish release*), or:
+   ```bash
+   gh release create v1.0.1 --target main --title "pyC2Ray 1.0.1" --notes "..."
+   ```
+   A draft release doesn't start the workflow; it starts when the release is published.
+3. **The workflow does the rest**, in about a minute (*Actions → Publish to PyPI*): it checks that the tag matches the version in `meson.build`, builds the source distribution, attaches it to the GitHub release and uploads it to PyPI. Then check https://pypi.org/project/pyc2ray/.
+
+If something goes wrong:
+- **Tag and version don't match:** the workflow stops before uploading anything. Delete the release and its tag, fix the version or the tag, and publish again.
+- **Another failure before the PyPI upload:** fix it, then rerun by hand (*Actions → Publish to PyPI → Run workflow*, with the tag). Move the tag first only if the fix changed files.
+- **A version already on PyPI can't be replaced,** not even after deleting it there. Any further fix needs a new version.
+
 ## AKNOWLEDGMENT
 
 This project was initially developed by [Patrick Hirling](https://github.com/phirling) as part of the astrophysics practical workshop supervised by Michele Bianco during his master's degree at EPFL. You can find the original version of the code on his GitHub page: [asora](https://github.com/phirling/pyc2ray).
