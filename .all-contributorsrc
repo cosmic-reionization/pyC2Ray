@@ -14,6 +14,25 @@
   "linkToUsage": false,
   "contributors": [
     {
+      "login": "KJ-Ahn",
+      "name": "Kyungjin Ahn",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25333098",
+      "profile": "https://www.chosun.ac.kr/kjahn",
+      "contributions": [
+        "ideas"
+      ]
+    },
+    {
+      "login": "david-attard",
+      "name": "David Attard",
+      "avatar_url": "https://avatars.githubusercontent.com/u/44621600",
+      "profile": "https://github.com/david-attard",
+      "contributions": [
+        "code",
+        "bug"
+      ]
+    },
+    {
       "login": "micbia",
       "name": "Michele Bianco",
       "avatar_url": "https://avatars.githubusercontent.com/u/42578987",
@@ -28,14 +47,16 @@
       ]
     },
     {
-      "login": "phirling",
-      "name": "Patrick Hirling",
-      "avatar_url": "https://avatars.githubusercontent.com/u/90903147",
-      "profile": "https://github.com/phirling",
+      "login": "tboschi",
+      "name": "Tommaso Boschi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18047937",
+      "profile": "https://github.com/tboschi",
       "contributions": [
         "code",
-        "research",
-        "ideas"
+        "infra",
+        "test",
+        "review",
+        "bug"
       ]
     },
     {
@@ -50,6 +71,17 @@
         "bug",
         "maintenance",
         "review"
+      ]
+    },
+    {
+      "login": "phirling",
+      "name": "Patrick Hirling",
+      "avatar_url": "https://avatars.githubusercontent.com/u/90903147",
+      "profile": "https://github.com/phirling",
+      "contributions": [
+        "code",
+        "research",
+        "ideas"
       ]
     },
     {
@@ -71,38 +103,6 @@
         "research",
         "code",
         "ideas"
-      ]
-    },
-    {
-      "login": "david-attard",
-      "name": "David Attard",
-      "avatar_url": "https://avatars.githubusercontent.com/u/44621600",
-      "profile": "https://github.com/david-attard",
-      "contributions": [
-        "code",
-        "bug"
-      ]
-    },
-    {
-      "login": "KJ-Ahn",
-      "name": "Kyungjin Ahn",
-      "avatar_url": "https://avatars.githubusercontent.com/u/25333098",
-      "profile": "https://www.chosun.ac.kr/kjahn",
-      "contributions": [
-        "ideas"
-      ]
-    },
-    {
-      "login": "tboschi",
-      "name": "Tommaso Boschi",
-      "avatar_url": "https://avatars.githubusercontent.com/u/18047937",
-      "profile": "https://github.com/tboschi",
-      "contributions": [
-        "code",
-        "infra",
-        "test",
-        "review",
-        "bug"
       ]
     }
   ]
