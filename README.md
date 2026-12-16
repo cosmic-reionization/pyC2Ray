@@ -127,8 +127,8 @@ The relevant script is located at `paper_tests/raytracing_benchmark/run_test.py`
 A `pyc2ray` simulation is set up by creating an instance of a subclass of `C2Ray`. A few examples are provided, but in principle the idea is to create a new subclass and tailor it for the specific requirements of the simulation you wish to perform. The core functions (e.g. time evolution, raytracing, chemistry) are defined in the `C2Ray` base class, while auxilary methods specific to your use case are free to be overloaded as you wish.
 -->
 
-## TODO list
-Here we list a series of numerical and astrophysical implementations we would like to include in future version of `pyc2ray`.
+## Planned features
+Features we plan to add in future versions of `pyc2ray`:
 - Helium ionization, HeII and HeIII
 - Sources radiative feedback
 - Sources X-ray heating
