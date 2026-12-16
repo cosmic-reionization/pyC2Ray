@@ -17,6 +17,7 @@ maintainers = [
   { name = "Patrick Hirling" },
   { name = "Michele Bianco" },
   { name = "Sambit K. Giri" },
+  { name = "Tommaso Boschi" },
 ]
 requires-python = ">=3.9"
 classifiers = [
