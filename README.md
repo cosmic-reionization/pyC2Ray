@@ -65,55 +65,8 @@ Please see our [documentation](https://pyc2ray.readthedocs.io/en/latest/installa
 
 A few example scripts summarizing the installation steps can be found in the repository [`/install_script/`](https://github.com/cosmic-reionization/pyC2Ray/tree/main/install_scripts).
 
-<!--
-Additionally, once built, `pyc2ray` requires the `astropy` and `tools21cm` python packages to work. A few example scripts, that summarize the installation steps shown here below, are given in the repository `/install_script/`.
-
-### 1. Build Fortran extension module (C2Ray)
-
-The tool to build the module is `f2py`, provided by the `numpy` package. The build requires version 1.24.4 or higher, to check run `f2py` without any options. If the version is too old or the command doesn't exist, install the latest numpy version in your current virtual environment. To build the extension module, run
-```
-cd src/c2ray/
-make
-cp libc2ray.*.so ../../pyc2ray/lib
-```
-The last command line moves the resulting shared library file `libc2ray.*.so` to the previously created `/pyc2ray/lib/` directory.
-### 2. Build CUDA extension module (Asora)
-```
-cd ../asora/
-```
-Edit the Makefile and add the correct include paths of your `python` (line 3, `PYTHONINC`) and `numpy` library (line 4, `NUMPYINC`). To find the correct python include path (line 3), you can run from your terminal
-```
-python -c "import sysconfig; print(sysconfig.get_path(name='include'))"
-```
-and to find the correct numpy include path (line 4), run
-```
-python -c "import numpy as np; print(np.get_include())"
-```
-Then, build the extension module by running `make`, and again move the file `libasora.so` to `/pyc2ray/lib/`.
-```
-make
-cp libasora.so ../../pyc2ray/lib
-```
-Finally, you can add `pyc2ray` path to your `PYTHONPATH`.
-```
-cd ../..
-PYC2RAY_PATH=$(pwd)
-export PYTHONPATH="$PYC2RAY_PATH:$PYTHONPATH"
-```
-### 3. Test the Install
-You can quickly double-check with the command line:
-```
-python -c "import pyc2ray as pc2r"
-```
-If the build was successful it should not give any error message. Moreover, you can use of the test script in `/test/unit_tests_hackathon/1_single_source` and run
-```
-mkdir results
-python run_example.py --gpu
-```
-This performs a RT simulation with a single source in a uniform volume, and checks for errors.
-
 ## Reproduce tests from the paper
-The four tests performed in the paper are located in `paper_tests`, along with the script used to perform the raytracing benchmark. Each directory contains a Jupyter notebook with basic instructions to reproduce the plots shown in the paper. Note that for some of these tests, a reference output from the original C2Ray code is used for comparison. In these cases, you have the choice to either run C2Ray yourself by making the appropriate adjustments in the source code, or download the binary output directly, which is currently hosted [here](https://drive.proton.me/urls/0W5XJ6WXXC#QWHTxmY9qQ99).
+The four tests performed in the paper are located in [`examples/paper_tests`](https://github.com/cosmic-reionization/pyC2Ray/tree/main/examples/paper_tests), along with the script used to perform the raytracing benchmark. Each directory contains a Jupyter notebook with basic instructions to reproduce the plots shown in the paper. Note that for some of these tests, a reference output from the original C2Ray code is used for comparison. In these cases, you have the choice to either run C2Ray yourself by making the appropriate adjustments in the source code, or download the binary output directly, which is currently hosted [here](https://drive.proton.me/urls/0W5XJ6WXXC#QWHTxmY9qQ99).
 
 ### Note on raytracing benchmark
 The raytracing benchmark (Figure 8 in the paper) might be an especially useful test to reproduce on your system. 
@@ -121,11 +74,10 @@ The raytracing benchmark (Figure 8 in the paper) might be an especially useful t
    <a name="scaling"><img src="https://raw.githubusercontent.com/cosmic-reionization/pyC2Ray/main/docs/fig/scaling.jpg" width="800" height="auto"></img></a>
 </div>
 
-The relevant script is located at `paper_tests/raytracing_benchmark/run_test.py`. This script is quite general, and allows you to measure the runtime of the GPU raytracing function for a varying number of sources, batch sizes and raytracing radii. The steps to reproduce exactly the test shown in the paper are outlined in the Jupyter Notebooks in `paper_tests/raytracing_benchmark/`. 
+The relevant script is located at `examples/paper_tests/raytracing_benchmark/run_test.py`. This script is quite general, and allows you to measure the runtime of the GPU raytracing function for a varying number of sources, batch sizes and raytracing radii. The steps to reproduce exactly the test shown in the paper are outlined in the Jupyter Notebooks in `examples/paper_tests/raytracing_benchmark/`. 
 
 ## Usage
-A `pyc2ray` simulation is set up by creating an instance of a subclass of `C2Ray`. A few examples are provided, but in principle the idea is to create a new subclass and tailor it for the specific requirements of the simulation you wish to perform. The core functions (e.g. time evolution, raytracing, chemistry) are defined in the `C2Ray` base class, while auxilary methods specific to your use case are free to be overloaded as you wish.
--->
+A `pyc2ray` simulation is set up by creating an instance of a subclass of `C2Ray`. A few examples are provided in [`examples`](https://github.com/cosmic-reionization/pyC2Ray/tree/main/examples), but in principle the idea is to create a new subclass and tailor it for the specific requirements of the simulation you wish to perform. The core functions (e.g. time evolution, raytracing, chemistry) are defined in the `C2Ray` base class, while auxiliary methods specific to your use case are free to be overloaded as you wish.
 
 ## Planned features
 Features we plan to add in future versions of `pyc2ray`:
