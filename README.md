@@ -3,7 +3,7 @@
 </div>
 
 # pyC2Ray: A flexible and GPU-accelerated radiative transfer framework
-`pyc2ray` is the updated version of [C2Ray](https://github.com/garrelt/C2-Ray3Dm/tree/factorization) [(G. Mellema, I.T. Illiev, A. Alvarez & P.R. Shapiro, 2006)](https://ui.adsabs.harvard.edu/abs/2006NewA...11..374M/abstract), an astrophysical radiative transfer code widely used to simulate the Epoch of Reionization (EoR). `pyc2ray` features a new raytracing method developed for GPUs, named <b>A</b>ccelerated <b>S</b>hort-characteristics <b>O</b>cthaedral <b>RA</b>ytracing (<b>ASORA</b>). `pyc2ray` has a modern python interface that allows easy and customizable use of the code without compromising computational efficiency. A full description of the update and new raytracing method can be found at [Hirling, Bianco, Giri, Iliev, Mellema & Kneib (2024)](https://arxiv.org/abs/2311.01492).
+`pyc2ray` is the updated version of [C2Ray](https://github.com/garrelt/C2-Ray3Dm/tree/factorization) [(G. Mellema, I.T. Iliev, A. Alvarez & P.R. Shapiro, 2006)](https://ui.adsabs.harvard.edu/abs/2006NewA...11..374M/abstract), an astrophysical radiative transfer code widely used to simulate the Epoch of Reionization (EoR). `pyc2ray` features a new raytracing method developed for GPUs, named <b>A</b>ccelerated <b>S</b>hort-characteristics <b>O</b>ctahedral <b>RA</b>ytracing (<b>ASORA</b>). `pyc2ray` has a modern python interface that allows easy and customizable use of the code without compromising computational efficiency. ASORA and the Python interface were first developed by [Patrick Hirling](https://github.com/phirling) at EPFL, in a project supervised by Michele Bianco ([original version](https://github.com/phirling/pyc2ray)). A full description of the update and new raytracing method can be found at [Hirling, Bianco, Giri, Iliev, Mellema & Kneib (2024)](https://arxiv.org/abs/2311.01492). The people who develop and maintain the code are listed on the [Contributors](https://pyc2ray.readthedocs.io/en/latest/contributors.html) page.
 
 The core features of `C2Ray`, written in Fortran90, are wrapped using `f2py` as a Python extension module, while the new raytracing library, _ASORA_, is implemented in C++ using CUDA, and can also be built with HIP for AMD GPUs. Both are native Python C extensions and can be directly accessed from any Python script.
 
@@ -174,6 +174,6 @@ If something goes wrong:
 - **Another failure before the PyPI upload:** fix it, then rerun by hand (*Actions → Publish to PyPI → Run workflow*, with the tag). Move the tag first only if the fix changed files.
 - **A version already on PyPI can't be replaced,** not even after deleting it there. Any further fix needs a new version.
 
-## AKNOWLEDGMENT
+## Citing pyC2Ray
 
-This project was initially developed by [Patrick Hirling](https://github.com/phirling) as part of the astrophysics practical workshop supervised by Michele Bianco during his master's degree at EPFL. You can find the original version of the code on his GitHub page: [asora](https://github.com/phirling/pyc2ray).
+If you use `pyc2ray` in a publication, please cite [Hirling, Bianco, Giri, Iliev, Mellema & Kneib (2024)](https://arxiv.org/abs/2311.01492), and [Mellema, Iliev, Alvarez & Shapiro (2006)](https://ui.adsabs.harvard.edu/abs/2006NewA...11..374M/abstract) for the C2Ray method.
