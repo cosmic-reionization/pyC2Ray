@@ -1,7 +1,13 @@
 Contributors
 ============
 
-The following people have contributed to the development and maintenance of the ``pyc2ray`` code:
+The following people have contributed to the development and maintenance of the ``pyc2ray`` code. The table follows the `all-contributors <https://allcontributors.org>`_ specification (`emoji key <https://allcontributors.org/docs/en/emoji-key>`_).
+
+.. raw:: html
+   :file: contributors_table.html
+
+Affiliations
+------------
 
 - `Michele Bianco <https://micbia.github.io/>`_ (ETH Zurich)
 - `Patrick Hirling <https://github.com/phirling>`_ (EPFL)
