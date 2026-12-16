@@ -135,7 +135,7 @@ Features we plan to add in future versions of `pyc2ray`:
 - GPU implementation of the chemistry solver
 - multi-frequency UV radiation
 
-## CONTRIBUTING
+## Contributing
 
 If you find any bugs or unexpected behavior in the code, please feel free to open a [Github issue](https://github.com/cosmic-reionization/pyC2Ray/issues).
 The issue page is also good if you seek help or have suggestions for us.
