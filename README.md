@@ -174,6 +174,35 @@ If something goes wrong:
 - **Another failure before the PyPI upload:** fix it, then rerun by hand (*Actions → Publish to PyPI → Run workflow*, with the tag). Move the tag first only if the fix changed files.
 - **A version already on PyPI can't be replaced,** not even after deleting it there. Any further fix needs a new version.
 
+## Contributors
+
+The people who develop and maintain `pyc2ray`. This list follows the [all-contributors](https://allcontributors.org) specification ([emoji key](https://allcontributors.org/docs/en/emoji-key)); it is generated from `.all-contributorsrc`.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="25%"><a href="https://micbia.github.io/"><img src="https://avatars.githubusercontent.com/u/42578987?s=100" width="100px;" alt="Michele Bianco"/><br /><sub><b>Michele Bianco</b></sub></a><br /><a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=micbia" title="Code">💻</a> <a href="#maintenance-micbia" title="Maintenance">🚧</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=micbia" title="Documentation">📖</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=micbia" title="Tests">⚠️</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/pulls?q=is%3Apr+reviewed-by%3Amicbia" title="Reviewed Pull Requests">👀</a> <a href="#projectManagement-micbia" title="Project Management">📆</a></td>
+      <td align="center" valign="top" width="25%"><a href="https://github.com/phirling"><img src="https://avatars.githubusercontent.com/u/90903147?s=100" width="100px;" alt="Patrick Hirling"/><br /><sub><b>Patrick Hirling</b></sub></a><br /><a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=phirling" title="Code">💻</a> <a href="#research-phirling" title="Research">🔬</a> <a href="#ideas-phirling" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="25%"><a href="https://sambit-giri.github.io/"><img src="https://avatars.githubusercontent.com/u/16431442?s=100" width="100px;" alt="Sambit K. Giri"/><br /><sub><b>Sambit K. Giri</b></sub></a><br /><a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=sambit-giri" title="Code">💻</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=sambit-giri" title="Documentation">📖</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=sambit-giri" title="Tests">⚠️</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/issues?q=author%3Asambit-giri" title="Bug reports">🐛</a> <a href="#maintenance-sambit-giri" title="Maintenance">🚧</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/pulls?q=is%3Apr+reviewed-by%3Asambit-giri" title="Reviewed Pull Requests">👀</a></td>
+      <td align="center" valign="top" width="25%"><a href="https://profiles.sussex.ac.uk/p219022-ilian-iliev"><img src="https://avatars.githubusercontent.com/u/1564050?s=100" width="100px;" alt="Ilian T. Iliev"/><br /><sub><b>Ilian T. Iliev</b></sub></a><br /><a href="#ideas-iliantiliev" title="Ideas, Planning, & Feedback">🤔</a> <a href="#research-iliantiliev" title="Research">🔬</a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="25%"><a href="https://www.su.se/english/profiles/gmell-1.184545"><img src="https://avatars.githubusercontent.com/u/856731?s=100" width="100px;" alt="Garrelt Mellema"/><br /><sub><b>Garrelt Mellema</b></sub></a><br /><a href="#research-garrelt" title="Research">🔬</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=garrelt" title="Code">💻</a> <a href="#ideas-garrelt" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="25%"><a href="https://github.com/david-attard"><img src="https://avatars.githubusercontent.com/u/44621600?s=100" width="100px;" alt="David Attard"/><br /><sub><b>David Attard</b></sub></a><br /><a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=david-attard" title="Code">💻</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/issues?q=author%3Adavid-attard" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="25%"><a href="https://www.chosun.ac.kr/kjahn"><img src="https://avatars.githubusercontent.com/u/25333098?s=100" width="100px;" alt="Kyungjin Ahn"/><br /><sub><b>Kyungjin Ahn</b></sub></a><br /><a href="#ideas-KJ-Ahn" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="25%"><a href="https://github.com/tboschi"><img src="https://avatars.githubusercontent.com/u/18047937?s=100" width="100px;" alt="Tommaso Boschi"/><br /><sub><b>Tommaso Boschi</b></sub></a><br /><a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=tboschi" title="Code">💻</a> <a href="#infra-tboschi" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/commits?author=tboschi" title="Tests">⚠️</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/pulls?q=is%3Apr+reviewed-by%3Atboschi" title="Reviewed Pull Requests">👀</a> <a href="https://github.com/cosmic-reionization/pyC2Ray/issues?q=author%3Atboschi" title="Bug reports">🐛</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
 ## Citing pyC2Ray
 
 If you use `pyc2ray` in a publication, please cite [Hirling, Bianco, Giri, Iliev, Mellema & Kneib (2024)](https://arxiv.org/abs/2311.01492), and [Mellema, Iliev, Alvarez & Shapiro (2006)](https://ui.adsabs.harvard.edu/abs/2006NewA...11..374M/abstract) for the C2Ray method.

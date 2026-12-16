@@ -1,0 +1,109 @@
+{
+  "projectName": "pyC2Ray",
+  "projectOwner": "cosmic-reionization",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": [
+    "README.md",
+    "docs/contributors_table.html"
+  ],
+  "imageSize": 100,
+  "contributorsPerLine": 4,
+  "commit": false,
+  "commitConvention": "none",
+  "linkToUsage": false,
+  "contributors": [
+    {
+      "login": "micbia",
+      "name": "Michele Bianco",
+      "avatar_url": "https://avatars.githubusercontent.com/u/42578987",
+      "profile": "https://micbia.github.io/",
+      "contributions": [
+        "code",
+        "maintenance",
+        "doc",
+        "test",
+        "review",
+        "projectManagement"
+      ]
+    },
+    {
+      "login": "phirling",
+      "name": "Patrick Hirling",
+      "avatar_url": "https://avatars.githubusercontent.com/u/90903147",
+      "profile": "https://github.com/phirling",
+      "contributions": [
+        "code",
+        "research",
+        "ideas"
+      ]
+    },
+    {
+      "login": "sambit-giri",
+      "name": "Sambit K. Giri",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16431442",
+      "profile": "https://sambit-giri.github.io/",
+      "contributions": [
+        "code",
+        "doc",
+        "test",
+        "bug",
+        "maintenance",
+        "review"
+      ]
+    },
+    {
+      "login": "iliantiliev",
+      "name": "Ilian T. Iliev",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1564050",
+      "profile": "https://profiles.sussex.ac.uk/p219022-ilian-iliev",
+      "contributions": [
+        "ideas",
+        "research"
+      ]
+    },
+    {
+      "login": "garrelt",
+      "name": "Garrelt Mellema",
+      "avatar_url": "https://avatars.githubusercontent.com/u/856731",
+      "profile": "https://www.su.se/english/profiles/gmell-1.184545",
+      "contributions": [
+        "research",
+        "code",
+        "ideas"
+      ]
+    },
+    {
+      "login": "david-attard",
+      "name": "David Attard",
+      "avatar_url": "https://avatars.githubusercontent.com/u/44621600",
+      "profile": "https://github.com/david-attard",
+      "contributions": [
+        "code",
+        "bug"
+      ]
+    },
+    {
+      "login": "KJ-Ahn",
+      "name": "Kyungjin Ahn",
+      "avatar_url": "https://avatars.githubusercontent.com/u/25333098",
+      "profile": "https://www.chosun.ac.kr/kjahn",
+      "contributions": [
+        "ideas"
+      ]
+    },
+    {
+      "login": "tboschi",
+      "name": "Tommaso Boschi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18047937",
+      "profile": "https://github.com/tboschi",
+      "contributions": [
+        "code",
+        "infra",
+        "test",
+        "review",
+        "bug"
+      ]
+    }
+  ]
+}
